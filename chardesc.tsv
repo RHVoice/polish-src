@@ -12,7 +12,11 @@ Lower case	Upper case	Translit	spell	Notes
 ä	Ä	e	a umlaut	jäger
 ü	Ü	i	u umlaut	glück
 ö	Ö	e	o umlaut	wörterbuch
+ā	Ā	a	a z makronem
 č	Č	cz	ce z haczkiem	
+ē	Ē	e	e z makronem
+ī	Ī	i	i z makronem
+ū	Ū	u	u z makronem
 ž	Ž	ż	zet z haczkiem	
 š	Š	sz	es z haczkiem	
 đ	Đ	dź	de skreślone	
@@ -35,7 +39,7 @@ Lower case	Upper case	Translit	spell	Notes
 ù	Ù	u	u ciężkie	
 ã	Ã	a	a z tyldą	
 ë	Ë	e	e umlaut	
-ō	Ō	ó	o z makronem	
+ō	Ō	o	o z makronem	
 ă	Ă	a	a z łuczkiem	a z łuczkiem
 ŏ	Ŏ	o	o z łuczkiem	
 õ	Õ	o	o z tyldą	
