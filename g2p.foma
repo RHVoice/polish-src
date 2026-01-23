@@ -253,7 +253,7 @@ q @-> {ku} || _ ,,
 x @-> k s || _ ;
 
 source stress.foma
-source unicodechars.foma
+source unicode_g2p.foma
 
 regex UnicodeToNativeTranslit .o.
 Stage1 .o.

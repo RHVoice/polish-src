@@ -50,7 +50,7 @@ Z -> z || _  ,,
 Ź -> ź || _ ,, 
 Ż -> ż || _ ;
 
-source unicodechars.foma
+source unicode_downcase.foma
 
 regex UnicodeDowncase .o.
 Downcase ; 
