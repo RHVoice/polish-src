@@ -76,6 +76,35 @@ graphs={
 	"Ż":"c"
 } #graphs
 
+vowels={graph for graph, chType in graphs.items() if chType=="v"}
+# Multi-character transliterations that should be treated as vocalic.
+# Tokenization should pick the vowel from these strings, not the first letter.
+vocalicNativeStrs={
+	"ha",
+	"he",
+	"hi",
+	"hy",
+	"ie",
+	"jo",
+	"ju",
+	"ją",
+	"ję"
+}
+
+def getTokGraph(nativeStr):
+	if isVocalicNativeStr(nativeStr):
+		for graph in nativeStr:
+			if graph=='y':
+				return 'i'
+			elif graph in vowels:
+				return graph
+	return nativeStr[:1]
+
+def isVocalicNativeStr(nativeStr):
+	if nativeStr in graphs:
+		return graphs[nativeStr]=="v"
+	return nativeStr in vocalicNativeStrs
+
 def getTranscription(str):
 	inStr="<speak xml:lang=\""+lang2+"\"><s>"+str+"</s></speak>"
 	res=subprocess.run(["../../../local/bin/RHVoice-transcribe-sentences", "/dev/stdin", "/dev/stdout"], capture_output=True, input=inStr, text=True)
@@ -124,12 +153,12 @@ for ch in charsList:
 	if not len(lseqStr):
 		errExit("Can not generate transcription for description  in line %d" %(lineNum))
 	translitParts.append("[%"+lowcaseChar+"|%"+upcaseChar+"] -> {"+nativeStr+"} || _ ")
-	translitTokParts.append("[%"+lowcaseChar+"|%"+upcaseChar+"] -> "+nativeStr[:1]+" || _ ")
+	translitTokParts.append("[%"+lowcaseChar+"|%"+upcaseChar+"] -> "+getTokGraph(nativeStr)+" || _ ")
 	downcaseParts.append("%"+upcaseChar+" -> %"+lowcaseChar+" || _ ")
 	spellParts.append("[[%"+lowcaseChar+"|%"+upcaseChar+"]:["+descStr+"]]")
 	lseqParts.append("%"+lowcaseChar+":["+lseqStr+"]")
-	if nativeStr in graphs:
-		chType=graphs[nativeStr]
+	if isVocalicNativeStr(nativeStr):
+		chType="v"
 	else:
 		chType="c"
 	graphs[lowcaseChar]=chType

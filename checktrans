@@ -1,8 +1,61 @@
-#!/bin/bash
-#Transcription checking script:
-# Transcribes checktrans-cases.ssml, compares result with checktrans-expected-results.txt, prints found differences if any.
-pushd $(dirname $0) >/dev/null
-../../../local/bin/RHVoice-transcribe-sentences checktrans-cases.ssml /dev/stdout |
-diff -b -u0 checktrans-expected-results.txt /dev/stdin &&
-echo "All $(wc -l <checktrans-expected-results.txt) tests passed." &&
-popd >/dev/null
+#!/usr/bin/env python3
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+
+def normalize_transcription(text: str) -> str:
+    text = text.strip()
+    if text.startswith("pau "):
+        text = text[4:]
+    if text.endswith(" pau"):
+        text = text[:-4]
+    return " ".join(text.split())
+
+
+def main() -> int:
+    script_dir = Path(__file__).resolve().parent
+    tests_path = script_dir / "checktrans-tests.json"
+    transcriber = script_dir / "../../../local/bin/RHVoice-transcribe-sentences"
+
+    with tests_path.open(encoding="utf-8") as handle:
+        tests = json.load(handle)
+
+    ssml_lines = ['<speak xml:lang="pl">']
+    ssml_lines.extend(f"<s>{escape(case)}</s>" for case in tests)
+    ssml_lines.append("</speak>")
+    ssml_input = "\n".join(ssml_lines) + "\n"
+
+    result = subprocess.run(
+        [str(transcriber), "/dev/stdin", "/dev/stdout"],
+        cwd=script_dir,
+        input=ssml_input,
+        text=True,
+        capture_output=True,
+    )
+    if result.returncode != 0:
+        if result.stderr:
+            sys.stderr.write(result.stderr)
+        return result.returncode
+
+    expected = [normalize_transcription(tests[case]) for case in tests]
+    actual = [normalize_transcription(line) for line in result.stdout.splitlines()]
+
+    if actual == expected:
+        print(f"All {len(expected)} tests passed.")
+        return 0
+
+    cases = list(tests)
+    for case, expected_text, actual_text in zip(cases, expected, actual):
+        if expected_text != actual_text:
+            print(f"Failed: {case}")
+            print(f'Expected: "{expected_text}"')
+            print(f'Got: "{actual_text}"')
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
