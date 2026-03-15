@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 
-import json
 import subprocess
 import sys
 from pathlib import Path
@@ -16,13 +15,62 @@ def normalize_transcription(text: str) -> str:
     return " ".join(text.split())
 
 
+def split_test_line(line: str) -> tuple[str, str]:
+    quote = None
+    for index, char in enumerate(line):
+        if quote is None:
+            if char in ("'", '"'):
+                quote = char
+            elif char == "=":
+                return line[:index], line[index + 1 :]
+        elif char == quote:
+            quote = None
+    if quote is not None:
+        raise ValueError("unterminated quoted string")
+    raise ValueError("missing '=' separator")
+
+
+def parse_test_field(field: str) -> str:
+    stripped = field.strip()
+    if not stripped:
+        return ""
+    if stripped[0] in ("'", '"'):
+        quote = stripped[0]
+        if len(stripped) < 2 or stripped[-1] != quote:
+            raise ValueError("unterminated quoted string")
+        inner = stripped[1:-1]
+        if quote in inner:
+            raise ValueError(f"unexpected {quote} inside quoted string")
+        return inner
+    return stripped
+
+
+def load_tests(path: Path) -> dict[str, str]:
+    tests: dict[str, str] = {}
+    for line_number, raw_line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+        stripped = raw_line.strip()
+        if not stripped or stripped.startswith(("#", ";")):
+            continue
+        try:
+            raw_case, raw_expected = split_test_line(raw_line)
+            case = parse_test_field(raw_case)
+            expected = parse_test_field(raw_expected)
+        except ValueError as exc:
+            raise ValueError(f"{path}:{line_number}: {exc}") from exc
+        tests[case] = expected
+    return tests
+
+
 def main() -> int:
     script_dir = Path(__file__).resolve().parent
-    tests_path = script_dir / "checktrans-tests.json"
+    tests_path = script_dir / "checktrans-tests.ini"
     transcriber = script_dir / "../../../local/bin/RHVoice-transcribe-sentences"
 
-    with tests_path.open(encoding="utf-8") as handle:
-        tests = json.load(handle)
+    try:
+        tests = load_tests(tests_path)
+    except ValueError as exc:
+        print(exc, file=sys.stderr)
+        return 1
 
     ssml_lines = ['<speak xml:lang="pl">']
     ssml_lines.extend(f"<s>{escape(case)}</s>" for case in tests)

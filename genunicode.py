@@ -77,22 +77,9 @@ graphs={
 } #graphs
 
 vowels={graph for graph, chType in graphs.items() if chType=="v"}
-# Multi-character transliterations that should be treated as vocalic.
-# Tokenization should pick the vowel from these strings, not the first letter.
-vocalicNativeStrs={
-	"ha",
-	"he",
-	"hi",
-	"hy",
-	"ie",
-	"jo",
-	"ju",
-	"ją",
-	"ję"
-}
 
-def getTokGraph(nativeStr):
-	if isVocalicNativeStr(nativeStr):
+def getTokGraph(nativeStr, chType):
+	if chType=="v":
 		for graph in nativeStr:
 			if graph=='y':
 				return 'i'
@@ -100,10 +87,21 @@ def getTokGraph(nativeStr):
 				return graph
 	return nativeStr[:1]
 
-def isVocalicNativeStr(nativeStr):
+def getGraphType(nativeStr, forcedType=None):
+	if forcedType is not None:
+		return forcedType
 	if nativeStr in graphs:
-		return graphs[nativeStr]=="v"
-	return nativeStr in vocalicNativeStrs
+		return graphs[nativeStr]
+	return "c"
+
+def parseNativeStr(nativeStr):
+	nativeStr=nativeStr.lower().strip()
+	forcedType=None
+	# In chardesc.tsv, @v: marks a transliteration that should be treated as vocalic.
+	if nativeStr.startswith("@v:"):
+		nativeStr=nativeStr[3:]
+		forcedType="v"
+	return nativeStr, forcedType
 
 def getTranscription(str):
 	inStr="<speak xml:lang=\""+lang2+"\"><s>"+str+"</s></speak>"
@@ -143,7 +141,7 @@ for ch in charsList:
 	upcaseChar=upcaseChar.strip()
 	if not len(upcaseChar):
 		errExit("No upcase char in line %d" %(lineNum))
-	nativeStr=nativeStr.lower().strip()
+	nativeStr, forcedType=parseNativeStr(nativeStr)
 	if not len(nativeStr):
 		errExit("No translit in line %d" %(lineNum))
 	descStr=descStr.lower().strip()
@@ -152,15 +150,12 @@ for ch in charsList:
 	lseqStr=getTranscription(descStr)
 	if not len(lseqStr):
 		errExit("Can not generate transcription for description  in line %d" %(lineNum))
+	chType=getGraphType(nativeStr, forcedType)
 	translitParts.append("[%"+lowcaseChar+"|%"+upcaseChar+"] -> {"+nativeStr+"} || _ ")
-	translitTokParts.append("[%"+lowcaseChar+"|%"+upcaseChar+"] -> "+getTokGraph(nativeStr)+" || _ ")
+	translitTokParts.append("[%"+lowcaseChar+"|%"+upcaseChar+"] -> "+getTokGraph(nativeStr, chType)+" || _ ")
 	downcaseParts.append("%"+upcaseChar+" -> %"+lowcaseChar+" || _ ")
 	spellParts.append("[[%"+lowcaseChar+"|%"+upcaseChar+"]:["+descStr+"]]")
 	lseqParts.append("%"+lowcaseChar+":["+lseqStr+"]")
-	if isVocalicNativeStr(nativeStr):
-		chType="v"
-	else:
-		chType="c"
 	graphs[lowcaseChar]=chType
 	graphs[upcaseChar]=chType
 fi.close()

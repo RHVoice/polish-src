@@ -95,8 +95,8 @@ define UnicodeSpell
 [[%ἃ|%Ἃ]:[alfa przydech mocny grawis]]|
 [[%ἄ|%Ἄ]:[alfa przydech słaby akutus]]|
 [[%ἅ|%Ἅ]:[alfa przydech mocny akutus]]|
-[[%ἆ|%Ἆ]:[alfa przydech słaby cirkumfleksus]]|
-[[%ἇ|%Ἇ]:[alfa przydech mocny cirkumfleksus]]|
+[[%ἆ|%Ἆ]:[alfa przydech słaby cjrkumfleksus]]|
+[[%ἇ|%Ἇ]:[alfa przydech mocny cjrkumfleksus]]|
 [[%ἐ|%Ἐ]:[epsilon przydech słaby]]|
 [[%ἑ|%Ἑ]:[epsilon przydech mocny]]|
 [[%ἒ|%Ἒ]:[epsilon przydech słaby grawis]]|
@@ -109,16 +109,16 @@ define UnicodeSpell
 [[%ἣ|%Ἣ]:[eta przydech mocny grawis]]|
 [[%ἤ|%Ἤ]:[eta przydech słaby akutus]]|
 [[%ἥ|%Ἥ]:[eta przydech mocny akutus]]|
-[[%ἦ|%Ἦ]:[eta przydech słaby cirkumfleksus]]|
-[[%ἧ|%Ἧ]:[eta przydech mocny cirkumfleksus]]|
+[[%ἦ|%Ἦ]:[eta przydech słaby cjrkumfleksus]]|
+[[%ἧ|%Ἧ]:[eta przydech mocny cjrkumfleksus]]|
 [[%ἰ|%Ἰ]:[jota przydech słaby]]|
 [[%ἱ|%Ἱ]:[jota przydech mocny]]|
 [[%ἲ|%Ἲ]:[jota przydech słaby grawis]]|
 [[%ἳ|%Ἳ]:[jota przydech mocny grawis]]|
 [[%ἴ|%Ἴ]:[jota przydech słaby akutus]]|
 [[%ἵ|%Ἵ]:[jota przydech mocny akutus]]|
-[[%ἶ|%Ἶ]:[jota przydech słaby cirkumfleksus]]|
-[[%ἷ|%Ἷ]:[jota przydech mocny cirkumfleksus]]|
+[[%ἶ|%Ἶ]:[jota przydech słaby cjrkumfleksus]]|
+[[%ἷ|%Ἷ]:[jota przydech mocny cjrkumfleksus]]|
 [[%ὀ|%Ὀ]:[omikron przydech słaby]]|
 [[%ὁ|%Ὁ]:[omikron przydech mocny]]|
 [[%ὂ|%Ὂ]:[omikron przydech słaby grawis]]|
@@ -131,16 +131,16 @@ define UnicodeSpell
 [[%ὓ|%Ὓ]:[ypsylon przydech mocny grawis]]|
 [[%ὔ|%ὔ]:[ypsylon przydech słaby akutus]]|
 [[%ὕ|%Ὕ]:[ypsylon przydech mocny akutus]]|
-[[%ὖ|%ὖ]:[ypsylon przydech słaby cirkumfleksus]]|
-[[%ὗ|%Ὗ]:[ypsylon przydech mocny cirkumfleksus]]|
+[[%ὖ|%ὖ]:[ypsylon przydech słaby cjrkumfleksus]]|
+[[%ὗ|%Ὗ]:[ypsylon przydech mocny cjrkumfleksus]]|
 [[%ὠ|%Ὠ]:[omega przydech słaby]]|
 [[%ὡ|%Ὡ]:[omega przydech mocny]]|
 [[%ὢ|%Ὢ]:[omega przydech słaby grawis]]|
 [[%ὣ|%Ὣ]:[omega przydech mocny grawis]]|
 [[%ὤ|%Ὤ]:[omega przydech słaby akutus]]|
 [[%ὥ|%Ὥ]:[omega przydech mocny akutus]]|
-[[%ὦ|%Ὦ]:[omega przydech słaby cirkumfleksus]]|
-[[%ὧ|%Ὧ]:[omega przydech mocny cirkumfleksus]]|
+[[%ὦ|%Ὦ]:[omega przydech słaby cjrkumfleksus]]|
+[[%ὧ|%Ὧ]:[omega przydech mocny cjrkumfleksus]]|
 [[%ὰ|%Ὰ]:[alfa grawis]]|
 [[%ά|%Ά]:[alfa acutus]]|
 [[%ὲ|%Ὲ]:[epsilon grawis]]|
@@ -161,81 +161,81 @@ define UnicodeSpell
 [[%ᾃ|%ᾃ]:[alfa przydech mocny grawis jota subskriptum]]|
 [[%ᾄ|%ᾄ]:[alfa przydech słaby akutus jota subskriptum]]|
 [[%ᾅ|%ᾅ]:[alfa przydech mocny akutus jota subskriptum]]|
-[[%ᾆ|%ᾆ]:[alfa przydech słaby cirkumfleksus jota subskriptum]]|
-[[%ᾇ|%ᾇ]:[alfa przydech mocny cirkumfleksus jota subskriptum]]|
+[[%ᾆ|%ᾆ]:[alfa przydech słaby cjrkumfleksus jota subskriptum]]|
+[[%ᾇ|%ᾇ]:[alfa przydech mocny cjrkumfleksus jota subskriptum]]|
 [[%ᾈ|%ᾈ]:[alfa przydech słaby jota adskriptum]]|
 [[%ᾉ|%ᾉ]:[alfa przydech mocny jota adskriptum]]|
 [[%ᾊ|%ᾊ]:[alfa przydech słaby grawis jota adskriptum]]|
 [[%ᾋ|%ᾋ]:[alfa przydech mocny grawis jota adskriptum]]|
 [[%ᾌ|%ᾌ]:[alfa przydech słaby akutus jota adskriptum]]|
 [[%ᾍ|%ᾍ]:[alfa przydech mocny akutus jota adskriptum]]|
-[[%ᾎ|%ᾎ]:[alfa przydech słaby cirkumfleksus jota adskriptum]]|
-[[%ᾏ|%ᾏ]:[alfa przydech mocny cirkumfleksus jota adskriptum]]|
+[[%ᾎ|%ᾎ]:[alfa przydech słaby cjrkumfleksus jota adskriptum]]|
+[[%ᾏ|%ᾏ]:[alfa przydech mocny cjrkumfleksus jota adskriptum]]|
 [[%ᾐ|%ᾐ]:[eta przydech słaby jota subskriptum]]|
 [[%ᾑ|%ᾑ]:[eta przydech mocny jota subskriptum]]|
 [[%ᾒ|%ᾒ]:[eta przydech słaby grawis jota subskriptum]]|
 [[%ᾓ|%ᾓ]:[eta przydech mocny grawis jota subskriptum]]|
 [[%ᾔ|%ᾔ]:[eta przydech słaby akutus jota subskriptum]]|
 [[%ᾕ|%ᾕ]:[eta przydech mocny akutus jota subskriptum]]|
-[[%ᾖ|%ᾖ]:[eta przydech słaby cirkumfleksus jota subskriptum]]|
-[[%ᾗ|%ᾗ]:[eta przydech mocny cirkumfleksus jota subskriptum]]|
+[[%ᾖ|%ᾖ]:[eta przydech słaby cjrkumfleksus jota subskriptum]]|
+[[%ᾗ|%ᾗ]:[eta przydech mocny cjrkumfleksus jota subskriptum]]|
 [[%ᾘ|%ᾘ]:[eta przydech słaby jota adskriptum]]|
 [[%ᾙ|%ᾙ]:[eta przydech mocny jota adskriptum]]|
 [[%ᾚ|%ᾚ]:[eta przydech słaby grawis jota adskriptum]]|
 [[%ᾛ|%ᾛ]:[eta przydech mocny grawis jota adskriptum]]|
 [[%ᾜ|%ᾜ]:[eta przydech słaby akutus jota adskriptum]]|
 [[%ᾝ|%ᾝ]:[eta przydech mocny akutus jota adskriptum]]|
-[[%ᾞ|%ᾞ]:[eta przydech słaby cirkumfleksus jota adskriptum]]|
-[[%ᾟ|%ᾟ]:[eta przydech mocny cirkumfleksus jota adskriptum]]|
+[[%ᾞ|%ᾞ]:[eta przydech słaby cjrkumfleksus jota adskriptum]]|
+[[%ᾟ|%ᾟ]:[eta przydech mocny cjrkumfleksus jota adskriptum]]|
 [[%ᾠ|%ᾠ]:[omega przydech słaby jota subskriptum]]|
 [[%ᾡ|%ᾡ]:[omega przydech mocny jota subskriptum]]|
 [[%ᾢ|%ᾢ]:[omega przydech słaby grawis jota subskriptum]]|
 [[%ᾣ|%ᾣ]:[omega przydech mocny grawis jota subskriptum]]|
 [[%ᾤ|%ᾤ]:[omega przydech słaby akutus jota subskriptum]]|
 [[%ᾥ|%ᾥ]:[omega przydech mocny akutus jota subskriptum]]|
-[[%ᾦ|%ᾦ]:[omega przydech słaby cirkumfleksus jota subskriptum]]|
-[[%ᾧ|%ᾧ]:[omega przydech mocny cirkumfleksus jota subskriptum]]|
+[[%ᾦ|%ᾦ]:[omega przydech słaby cjrkumfleksus jota subskriptum]]|
+[[%ᾧ|%ᾧ]:[omega przydech mocny cjrkumfleksus jota subskriptum]]|
 [[%ᾨ|%ᾨ]:[omega przydech słaby jota adskriptum]]|
 [[%ᾩ|%ᾩ]:[omega przydech mocny jota adskriptum]]|
 [[%ᾪ|%ᾪ]:[omega przydech słaby grawis jota adskriptum]]|
 [[%ᾫ|%ᾫ]:[omega przydech mocny grawis jota adskriptum]]|
 [[%ᾬ|%ᾬ]:[omega przydech słaby akutus jota adskriptum]]|
 [[%ᾭ|%ᾭ]:[omega przydech mocny akutus jota adskriptum]]|
-[[%ᾮ|%ᾮ]:[omega przydech słaby cirkumfleksus jota adskriptum]]|
-[[%ᾯ|%ᾯ]:[omega przydech mocny cirkumfleksus jota adskriptum]]|
+[[%ᾮ|%ᾮ]:[omega przydech słaby cjrkumfleksus jota adskriptum]]|
+[[%ᾯ|%ᾯ]:[omega przydech mocny cjrkumfleksus jota adskriptum]]|
 [[%ᾰ|%Ᾰ]:[alfa brewis]]|
 [[%ᾱ|%Ᾱ]:[alfa makron]]|
 [[%ᾲ|%ᾲ]:[alfa grawis jota subskriptum]]|
 [[%ᾳ|%ᾳ]:[alfa jota subskriptum]]|
 [[%ᾴ|%ᾴ]:[alfa akutus jota subskriptum]]|
-[[%ᾶ|%ᾶ]:[alfa cirkumfleksus]]|
-[[%ᾷ|%ᾷ]:[alfa cirkumfleksus jota subskriptum]]|
+[[%ᾶ|%ᾶ]:[alfa cjrkumfleksus]]|
+[[%ᾷ|%ᾷ]:[alfa cjrkumfleksus jota subskriptum]]|
 [[%ᾼ|%ᾼ]:[alfa jota adskriptum]]|
 [[%ῂ|%ῂ]:[eta grawis jota subskriptum]]|
 [[%ῃ|%ῃ]:[eta jota subskriptum]]|
 [[%ῄ|%ῄ]:[eta akutus jota subskriptum]]|
-[[%ῆ|%ῆ]:[eta cirkumfleksus]]|
-[[%ῇ|%ῇ]:[eta cirkumfleksus jota subskriptum]]|
+[[%ῆ|%ῆ]:[eta cjrkumfleksus]]|
+[[%ῇ|%ῇ]:[eta cjrkumfleksus jota subskriptum]]|
 [[%ῌ|%ῌ]:[eta jota adskriptum]]|
 [[%ῐ|%Ῐ]:[jota brewis]]|
 [[%ῑ|%Ῑ]:[jota makron]]|
 [[%ῒ|%ῒ]:[jota diereza grawis]]|
 [[%ΐ|%ΐ]:[jota diereza acutus]]|
-[[%ῖ|%ῖ]:[jota cirkumfleksus]]|
-[[%ῗ|%ῗ]:[jota diereza cirkumfleksus]]|
+[[%ῖ|%ῖ]:[jota cjrkumfleksus]]|
+[[%ῗ|%ῗ]:[jota diereza cjrkumfleksus]]|
 [[%ῠ|%Ῠ]:[ypsylon brewis]]|
 [[%ῡ|%Ῡ]:[ypsylon makron]]|
 [[%ῢ|%ῢ]:[ypsylon diereza grawis]]|
 [[%ΰ|%ΰ]:[ypsylon diereza acutus]]|
-[[%ῤ|%ῤ]:[ro]]|
-[[%ῥ|%Ῥ]:[ro]]|
-[[%ῦ|%ῦ]:[ypsylon cirkumfleksus]]|
-[[%ῧ|%ῧ]:[ypsylon diereza cirkumfleksus]]|
+[[%ῤ|%ῤ]:[ro przydech słaby]]|
+[[%ῥ|%Ῥ]:[ro przydech mocny]]|
+[[%ῦ|%ῦ]:[ypsylon cjrkumfleksus]]|
+[[%ῧ|%ῧ]:[ypsylon diereza cjrkumfleksus]]|
 [[%ῲ|%ῲ]:[omega grawis jota subskriptum]]|
-[[%ῳ|%ῳ]:[omega jota adskriptum]]|
+[[%ῳ|%ῳ]:[omega jota subskriptum]]|
 [[%ῴ|%ῴ]:[omega akutus jota subskriptum]]|
-[[%ῶ|%ῶ]:[omega cirkumfleksus]]|
-[[%ῷ|%ῷ]:[omega cirkumfleksus jota subskriptum]]|
+[[%ῶ|%ῶ]:[omega cjrkumfleksus]]|
+[[%ῷ|%ῷ]:[omega cjrkumfleksus jota subskriptum]]|
 [[%ῼ|%ῼ]:[omega jota adskriptum]]|
 [[%ⰰ|%Ⰰ]:[az]]|
 [[%ⰱ|%Ⰱ]:[buki]]|

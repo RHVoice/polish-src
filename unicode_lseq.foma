@@ -95,8 +95,8 @@ define UnicodeLseq
 %ἃ:[a l f a p sh ih d e h m o c n ih g r a v i s]|
 %ἄ:[a l f a p sh ih d e h s w a b ih a k u t u s]|
 %ἅ:[a l f a p sh ih d e h m o c n ih a k u t u s]|
-%ἆ:[a l f a p sh ih d e h s w a b ih ci i r k u m f l e k s u s]|
-%ἇ:[a l f a p sh ih d e h m o c n ih ci i r k u m f l e k s u s]|
+%ἆ:[a l f a p sh ih d e h s w a b ih c y r k u m f l e k s u s]|
+%ἇ:[a l f a p sh ih d e h m o c n ih c y r k u m f l e k s u s]|
 %ἐ:[e p s i l o n p sh ih d e h s w a b ih]|
 %ἑ:[e p s i l o n p sh ih d e h m o c n ih]|
 %ἒ:[e p s i l o n p sh ih d e h s w a b ih g r a v i s]|
@@ -109,16 +109,16 @@ define UnicodeLseq
 %ἣ:[e t a p sh ih d e h m o c n ih g r a v i s]|
 %ἤ:[e t a p sh ih d e h s w a b ih a k u t u s]|
 %ἥ:[e t a p sh ih d e h m o c n ih a k u t u s]|
-%ἦ:[e t a p sh ih d e h s w a b ih ci i r k u m f l e k s u s]|
-%ἧ:[e t a p sh ih d e h m o c n ih ci i r k u m f l e k s u s]|
+%ἦ:[e t a p sh ih d e h s w a b ih c y r k u m f l e k s u s]|
+%ἧ:[e t a p sh ih d e h m o c n ih c y r k u m f l e k s u s]|
 %ἰ:[y o t a p sh ih d e h s w a b ih]|
 %ἱ:[y o t a p sh ih d e h m o c n ih]|
 %ἲ:[y o t a p sh ih d e h s w a b ih g r a v i s]|
 %ἳ:[y o t a p sh ih d e h m o c n ih g r a v i s]|
 %ἴ:[y o t a p sh ih d e h s w a b ih a k u t u s]|
 %ἵ:[y o t a p sh ih d e h m o c n ih a k u t u s]|
-%ἶ:[y o t a p sh ih d e h s w a b ih ci i r k u m f l e k s u s]|
-%ἷ:[y o t a p sh ih d e h m o c n ih ci i r k u m f l e k s u s]|
+%ἶ:[y o t a p sh ih d e h s w a b ih c y r k u m f l e k s u s]|
+%ἷ:[y o t a p sh ih d e h m o c n ih c y r k u m f l e k s u s]|
 %ὀ:[o m i k r o n p sh ih d e h s w a b ih]|
 %ὁ:[o m i k r o n p sh ih d e h m o c n ih]|
 %ὂ:[o m i k r o n p sh ih d e h s w a b ih g r a v i s]|
@@ -131,16 +131,16 @@ define UnicodeLseq
 %ὓ:[ih p s ih l o n p sh ih d e h m o c n ih g r a v i s]|
 %ὔ:[ih p s ih l o n p sh ih d e h s w a b ih a k u t u s]|
 %ὕ:[ih p s ih l o n p sh ih d e h m o c n ih a k u t u s]|
-%ὖ:[ih p s ih l o n p sh ih d e h s w a b ih ci i r k u m f l e k s u s]|
-%ὗ:[ih p s ih l o n p sh ih d e h m o c n ih ci i r k u m f l e k s u s]|
+%ὖ:[ih p s ih l o n p sh ih d e h s w a b ih c y r k u m f l e k s u s]|
+%ὗ:[ih p s ih l o n p sh ih d e h m o c n ih c y r k u m f l e k s u s]|
 %ὠ:[o m e g a p sh ih d e h s w a b ih]|
 %ὡ:[o m e g a p sh ih d e h m o c n ih]|
 %ὢ:[o m e g a p sh ih d e h s w a b ih g r a v i s]|
 %ὣ:[o m e g a p sh ih d e h m o c n ih g r a v i s]|
 %ὤ:[o m e g a p sh ih d e h s w a b ih a k u t u s]|
 %ὥ:[o m e g a p sh ih d e h m o c n ih a k u t u s]|
-%ὦ:[o m e g a p sh ih d e h s w a b ih ci i r k u m f l e k s u s]|
-%ὧ:[o m e g a p sh ih d e h m o c n ih ci i r k u m f l e k s u s]|
+%ὦ:[o m e g a p sh ih d e h s w a b ih c y r k u m f l e k s u s]|
+%ὧ:[o m e g a p sh ih d e h m o c n ih c y r k u m f l e k s u s]|
 %ὰ:[a l f a g r a v i s]|
 %ά:[a l f a a c u t u s]|
 %ὲ:[e p s i l o n g r a v i s]|
@@ -161,81 +161,81 @@ define UnicodeLseq
 %ᾃ:[a l f a p sh ih d e h m o c n ih g r a v i s y o t a s u b s k r i p t u m]|
 %ᾄ:[a l f a p sh ih d e h s w a b ih a k u t u s y o t a s u b s k r i p t u m]|
 %ᾅ:[a l f a p sh ih d e h m o c n ih a k u t u s y o t a s u b s k r i p t u m]|
-%ᾆ:[a l f a p sh ih d e h s w a b ih ci i r k u m f l e k s u s y o t a s u b s k r i p t u m]|
-%ᾇ:[a l f a p sh ih d e h m o c n ih ci i r k u m f l e k s u s y o t a s u b s k r i p t u m]|
+%ᾆ:[a l f a p sh ih d e h s w a b ih c y r k u m f l e k s u s y o t a s u b s k r i p t u m]|
+%ᾇ:[a l f a p sh ih d e h m o c n ih c y r k u m f l e k s u s y o t a s u b s k r i p t u m]|
 %ᾈ:[a l f a p sh ih d e h s w a b ih y o t a a d s k r i p t u m]|
 %ᾉ:[a l f a p sh ih d e h m o c n ih y o t a a d s k r i p t u m]|
 %ᾊ:[a l f a p sh ih d e h s w a b ih g r a v i s y o t a a d s k r i p t u m]|
 %ᾋ:[a l f a p sh ih d e h m o c n ih g r a v i s y o t a a d s k r i p t u m]|
 %ᾌ:[a l f a p sh ih d e h s w a b ih a k u t u s y o t a a d s k r i p t u m]|
 %ᾍ:[a l f a p sh ih d e h m o c n ih a k u t u s y o t a a d s k r i p t u m]|
-%ᾎ:[a l f a p sh ih d e h s w a b ih ci i r k u m f l e k s u s y o t a a d s k r i p t u m]|
-%ᾏ:[a l f a p sh ih d e h m o c n ih ci i r k u m f l e k s u s y o t a a d s k r i p t u m]|
+%ᾎ:[a l f a p sh ih d e h s w a b ih c y r k u m f l e k s u s y o t a a d s k r i p t u m]|
+%ᾏ:[a l f a p sh ih d e h m o c n ih c y r k u m f l e k s u s y o t a a d s k r i p t u m]|
 %ᾐ:[e t a p sh ih d e h s w a b ih y o t a s u b s k r i p t u m]|
 %ᾑ:[e t a p sh ih d e h m o c n ih y o t a s u b s k r i p t u m]|
 %ᾒ:[e t a p sh ih d e h s w a b ih g r a v i s y o t a s u b s k r i p t u m]|
 %ᾓ:[e t a p sh ih d e h m o c n ih g r a v i s y o t a s u b s k r i p t u m]|
 %ᾔ:[e t a p sh ih d e h s w a b ih a k u t u s y o t a s u b s k r i p t u m]|
 %ᾕ:[e t a p sh ih d e h m o c n ih a k u t u s y o t a s u b s k r i p t u m]|
-%ᾖ:[e t a p sh ih d e h s w a b ih ci i r k u m f l e k s u s y o t a s u b s k r i p t u m]|
-%ᾗ:[e t a p sh ih d e h m o c n ih ci i r k u m f l e k s u s y o t a s u b s k r i p t u m]|
+%ᾖ:[e t a p sh ih d e h s w a b ih c y r k u m f l e k s u s y o t a s u b s k r i p t u m]|
+%ᾗ:[e t a p sh ih d e h m o c n ih c y r k u m f l e k s u s y o t a s u b s k r i p t u m]|
 %ᾘ:[e t a p sh ih d e h s w a b ih y o t a a d s k r i p t u m]|
 %ᾙ:[e t a p sh ih d e h m o c n ih y o t a a d s k r i p t u m]|
 %ᾚ:[e t a p sh ih d e h s w a b ih g r a v i s y o t a a d s k r i p t u m]|
 %ᾛ:[e t a p sh ih d e h m o c n ih g r a v i s y o t a a d s k r i p t u m]|
 %ᾜ:[e t a p sh ih d e h s w a b ih a k u t u s y o t a a d s k r i p t u m]|
 %ᾝ:[e t a p sh ih d e h m o c n ih a k u t u s y o t a a d s k r i p t u m]|
-%ᾞ:[e t a p sh ih d e h s w a b ih ci i r k u m f l e k s u s y o t a a d s k r i p t u m]|
-%ᾟ:[e t a p sh ih d e h m o c n ih ci i r k u m f l e k s u s y o t a a d s k r i p t u m]|
+%ᾞ:[e t a p sh ih d e h s w a b ih c y r k u m f l e k s u s y o t a a d s k r i p t u m]|
+%ᾟ:[e t a p sh ih d e h m o c n ih c y r k u m f l e k s u s y o t a a d s k r i p t u m]|
 %ᾠ:[o m e g a p sh ih d e h s w a b ih y o t a s u b s k r i p t u m]|
 %ᾡ:[o m e g a p sh ih d e h m o c n ih y o t a s u b s k r i p t u m]|
 %ᾢ:[o m e g a p sh ih d e h s w a b ih g r a v i s y o t a s u b s k r i p t u m]|
 %ᾣ:[o m e g a p sh ih d e h m o c n ih g r a v i s y o t a s u b s k r i p t u m]|
 %ᾤ:[o m e g a p sh ih d e h s w a b ih a k u t u s y o t a s u b s k r i p t u m]|
 %ᾥ:[o m e g a p sh ih d e h m o c n ih a k u t u s y o t a s u b s k r i p t u m]|
-%ᾦ:[o m e g a p sh ih d e h s w a b ih ci i r k u m f l e k s u s y o t a s u b s k r i p t u m]|
-%ᾧ:[o m e g a p sh ih d e h m o c n ih ci i r k u m f l e k s u s y o t a s u b s k r i p t u m]|
+%ᾦ:[o m e g a p sh ih d e h s w a b ih c y r k u m f l e k s u s y o t a s u b s k r i p t u m]|
+%ᾧ:[o m e g a p sh ih d e h m o c n ih c y r k u m f l e k s u s y o t a s u b s k r i p t u m]|
 %ᾨ:[o m e g a p sh ih d e h s w a b ih y o t a a d s k r i p t u m]|
 %ᾩ:[o m e g a p sh ih d e h m o c n ih y o t a a d s k r i p t u m]|
 %ᾪ:[o m e g a p sh ih d e h s w a b ih g r a v i s y o t a a d s k r i p t u m]|
 %ᾫ:[o m e g a p sh ih d e h m o c n ih g r a v i s y o t a a d s k r i p t u m]|
 %ᾬ:[o m e g a p sh ih d e h s w a b ih a k u t u s y o t a a d s k r i p t u m]|
 %ᾭ:[o m e g a p sh ih d e h m o c n ih a k u t u s y o t a a d s k r i p t u m]|
-%ᾮ:[o m e g a p sh ih d e h s w a b ih ci i r k u m f l e k s u s y o t a a d s k r i p t u m]|
-%ᾯ:[o m e g a p sh ih d e h m o c n ih ci i r k u m f l e k s u s y o t a a d s k r i p t u m]|
+%ᾮ:[o m e g a p sh ih d e h s w a b ih c y r k u m f l e k s u s y o t a a d s k r i p t u m]|
+%ᾯ:[o m e g a p sh ih d e h m o c n ih c y r k u m f l e k s u s y o t a a d s k r i p t u m]|
 %ᾰ:[a l f a b r e v i s]|
 %ᾱ:[a l f a m a k r o n]|
 %ᾲ:[a l f a g r a v i s y o t a s u b s k r i p t u m]|
 %ᾳ:[a l f a y o t a s u b s k r i p t u m]|
 %ᾴ:[a l f a a k u t u s y o t a s u b s k r i p t u m]|
-%ᾶ:[a l f a ci i r k u m f l e k s u s]|
-%ᾷ:[a l f a ci i r k u m f l e k s u s y o t a s u b s k r i p t u m]|
+%ᾶ:[a l f a c y r k u m f l e k s u s]|
+%ᾷ:[a l f a c y r k u m f l e k s u s y o t a s u b s k r i p t u m]|
 %ᾼ:[a l f a y o t a a d s k r i p t u m]|
 %ῂ:[e t a g r a v i s y o t a s u b s k r i p t u m]|
 %ῃ:[e t a y o t a s u b s k r i p t u m]|
 %ῄ:[e t a a k u t u s y o t a s u b s k r i p t u m]|
-%ῆ:[e t a ci i r k u m f l e k s u s]|
-%ῇ:[e t a ci i r k u m f l e k s u s y o t a s u b s k r i p t u m]|
+%ῆ:[e t a c y r k u m f l e k s u s]|
+%ῇ:[e t a c y r k u m f l e k s u s y o t a s u b s k r i p t u m]|
 %ῌ:[e t a y o t a a d s k r i p t u m]|
 %ῐ:[y o t a b r e v i s]|
 %ῑ:[y o t a m a k r o n]|
 %ῒ:[y o t a d y e r e z a g r a v i s]|
 %ΐ:[y o t a d y e r e z a a c u t u s]|
-%ῖ:[y o t a ci i r k u m f l e k s u s]|
-%ῗ:[y o t a d y e r e z a ci i r k u m f l e k s u s]|
+%ῖ:[y o t a c y r k u m f l e k s u s]|
+%ῗ:[y o t a d y e r e z a c y r k u m f l e k s u s]|
 %ῠ:[ih p s ih l o n b r e v i s]|
 %ῡ:[ih p s ih l o n m a k r o n]|
 %ῢ:[ih p s ih l o n d y e r e z a g r a v i s]|
 %ΰ:[ih p s ih l o n d y e r e z a a c u t u s]|
-%ῤ:[r o]|
-%ῥ:[r o]|
-%ῦ:[ih p s ih l o n ci i r k u m f l e k s u s]|
-%ῧ:[ih p s ih l o n d y e r e z a ci i r k u m f l e k s u s]|
+%ῤ:[r o p sh ih d e h s w a b ih]|
+%ῥ:[r o p sh ih d e h m o c n ih]|
+%ῦ:[ih p s ih l o n c y r k u m f l e k s u s]|
+%ῧ:[ih p s ih l o n d y e r e z a c y r k u m f l e k s u s]|
 %ῲ:[o m e g a g r a v i s y o t a s u b s k r i p t u m]|
-%ῳ:[o m e g a y o t a a d s k r i p t u m]|
+%ῳ:[o m e g a y o t a s u b s k r i p t u m]|
 %ῴ:[o m e g a a k u t u s y o t a s u b s k r i p t u m]|
-%ῶ:[o m e g a ci i r k u m f l e k s u s]|
-%ῷ:[o m e g a ci i r k u m f l e k s u s y o t a s u b s k r i p t u m]|
+%ῶ:[o m e g a c y r k u m f l e k s u s]|
+%ῷ:[o m e g a c y r k u m f l e k s u s y o t a s u b s k r i p t u m]|
 %ῼ:[o m e g a y o t a a d s k r i p t u m]|
 %ⰰ:[a s]|
 %ⰱ:[b u k i]|
