@@ -14,13 +14,13 @@ Lower case	Upper case	Translit	spell	Notes
 ö	Ö	e	o umlaut	wörterbuch
 ë	Ë	e	e umlaut	
 ï	Ï	i	i umlaut	
-ÿ	Ÿ	y	y umlaut	
+ÿ	Ÿ	y	igrek umlaut	
 ā	Ā	a	a z makronem
 ē	Ē	e	e z makronem
 ī	Ī	i	i z makronem
 ō	Ō	o	o z makronem	
 ū	Ū	u	u z makronem
-ȳ	Ȳ	y	y z makronem
+ȳ	Ȳ	y	igrek z makronem
 č	Č	cz	ce z haczkiem	
 ž	Ž	ż	zet z haczkiem	
 š	Š	sz	es z haczkiem	
@@ -32,6 +32,11 @@ Lower case	Upper case	Translit	spell	Notes
 ě	Ě	ie	e z haczkiem	
 ľ	Ľ	l	el z haczkiem	
 ô	Ô	o	o z daszkiem	
+â	Â	a	a z daszkiem	
+ê	Ê	e	e z daszkiem	
+î	Î	i	i z daszkiem	
+û	Û	u	u z daszkiem	
+ŷ	Ŷ	y	igrek z daszkiem	
 ĺ	Ĺ	l	el ostre	
 ŕ	Ŕ	r	er ostre	
 ů	Ů	u	u z kółkiem	
@@ -50,11 +55,13 @@ Lower case	Upper case	Translit	spell	Notes
 ă	Ă	a	a z łuczkiem	a z łuczkiem
 ŏ	Ŏ	o	o z łuczkiem	
 ŭ	Ŭ	ł	u z łuczkiem	
+ĕ	Ĕ	e	e z łuczkiem	
+ĭ	Ĭ	i	i z łuczkiem	
 α	Α	a	alfa	
 ά	Ά	a	alfa akutus	
 β	Β	b	beta	
 γ	Γ	g	gamma	
-δ	Δ	d	delta	
+δ	Δ	@v:d	delta	
 ε	Ε	e	epsilon	
 έ	Έ	e	epsilon akutus	
 ζ	Ζ	dz	dzeta	
@@ -234,6 +241,15 @@ Lower case	Upper case	Translit	spell	Notes
 ῶ	ῶ	o	omega cjrkumfleksus	GREEK SMALL LETTER OMEGA WITH PERISPOMENI
 ῷ	ῷ	o	omega cjrkumfleksus jota subskriptum	GREEK SMALL LETTER OMEGA WITH PERISPOMENI AND YPOGEGRAMMENI
 ῼ	ῼ	o	omega jota adskriptum	GREEK CAPITAL LETTER OMEGA WITH PROSGEGRAMMENI
+ϝ	Ϝ	ł	grecka litera digamma	
+ϛ	Ϛ	st	grecka litera stigma	
+ͱ	Ͱ	h	grecka litera heta	
+ϗ	Ϗ	@v:kai	grecka litera kai	
+ϻ	Ϻ	s	grecka litera san	
+ϙ	Ϙ	k	grecka litera koppa	
+ͳ	Ͳ	s	grecka litera sampi	
+ϸ	Ϸ	sz	grecka litera szo	
+ϳ	Ϳ	j	grecka litera jot	
 ⰰ	Ⰰ	a	az	GLAGOLITIC SMALL LETTER AZU
 ⰱ	Ⰱ	b	buki	GLAGOLITIC SMALL LETTER BUKY
 ⰲ	Ⰲ	v	vjedi	GLAGOLITIC SMALL LETTER VEDE
@@ -731,8 +747,23 @@ Lower case	Upper case	Translit	spell	Notes
 🇽	🇽	x	iks	regional indicator symbol letter x
 🇾	🇾	y	igrek	regional indicator symbol letter y
 🇿	🇿	z	zet	regional indicator symbol letter z
-â	Â	a	a z daszkiem	
-ê	Ê	e	e z daszkiem	
-î	Î	i	i z daszkiem	
-û	Û	u	u z daszkiem	
-ŷ	Ŷ	y	y z daszkiem	
+;	;	?	grecki znak zapytania	
+·	·	;	grecki dwukropek lub średnik	
+´	´	´	grecki akcent akutus	
+`	`	`	grecki akcent grawis	
+῀	῀	~	grecki akcent cjrkumfleksus	
+᾿	᾿	‘	grecki apostrof lub przydech słaby	
+᾽	᾽	‘	przydech słaby lub grecki apostrof	
+῎	῎	‘	przydech słaby i akutus	
+῍	῍	‘	przydech słaby i grawis	
+῏	῏	‘	przydech słaby i cjrkumfleksus	
+῾	῾	’	przydech mocny	
+῞	῞	’	przydech mocny i akutus	
+῝	῝	’	przydech mocny i grawis	
+῟	῟	’	przydech mocny i cjrkumfleksus	
+ι	ι	‚	jota subskriptum	
+΅	΅	¨	diereza i akutus	
+῭	῭	¨	diereza i grawis	
+῁	῁	¨	diereza i cjrkumfleksus	
+ʹ	ʹ	'	znak greckiej liczby	
+͵	͵	‚	dolny znak greckiej liczby	

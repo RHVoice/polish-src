@@ -35,6 +35,11 @@ define UnicodeLseq
 %ě:[e z h a ch k y e m]|
 %ľ:[e l z h a ch k y e m]|
 %ô:[o z d a sh k y e m]|
+%â:[a z d a sh k y e m]|
+%ê:[e z d a sh k y e m]|
+%î:[i z d a sh k y e m]|
+%û:[u z d a sh k y e m]|
+%ŷ:[i g r e k z d a sh k y e m]|
 %ĺ:[e l o s t r e]|
 %ŕ:[e r o s t r e]|
 %ů:[u z k u w k y e m]|
@@ -53,6 +58,8 @@ define UnicodeLseq
 %ă:[a z w u ch k y e m]|
 %ŏ:[o z w u ch k y e m]|
 %ŭ:[u z w u ch k y e m]|
+%ĕ:[e z w u ch k y e m]|
+%ĭ:[i z w u ch k y e m]|
 %α:[a l f a]|
 %ά:[a l f a a k u t u s]|
 %β:[b e t a]|
@@ -237,6 +244,15 @@ define UnicodeLseq
 %ῶ:[o m e g a c y r k u m f l e k s u s]|
 %ῷ:[o m e g a c y r k u m f l e k s u s y o t a s u b s k r i p t u m]|
 %ῼ:[o m e g a y o t a a d s k r i p t u m]|
+%ϝ:[g r e c k a l i t e r a d i g a m m a]|
+%ϛ:[g r e c k a l i t e r a s t i g m a]|
+%ͱ:[g r e c k a l i t e r a h e t a]|
+%ϗ:[g r e c k a l i t e r a k a i]|
+%ϻ:[g r e c k a l i t e r a s a n]|
+%ϙ:[g r e c k a l i t e r a k o p p a]|
+%ͳ:[g r e c k a l i t e r a s a m p i]|
+%ϸ:[g r e c k a l i t e r a sh o]|
+%ϳ:[g r e c k a l i t e r a y o t]|
 %ⰰ:[a s]|
 %ⰱ:[b u k i]|
 %ⰲ:[v y e d i]|
@@ -734,8 +750,23 @@ define UnicodeLseq
 %🇽:[i k s]|
 %🇾:[i g r e k]|
 %🇿:[z e t]|
-%â:[a z d a sh k y e m]|
-%ê:[e z d a sh k y e m]|
-%î:[i z d a sh k y e m]|
-%û:[u z d a sh k y e m]|
-%ŷ:[i g r e k z d a sh k y e m];
+%;:[g r e c k i z n a k z a p ih t a ni a]|
+%·:[g r e c k i d v u k r o p e k l u b si r e d ni i k]|
+%´:[g r e c k i a k c e n t a k u t u s]|
+%`:[g r e c k i a k c e n t g r a v i s]|
+%῀:[g r e c k i a k c e n t c y r k u m f l e k s u s]|
+%᾿:[g r e c k i a p o s t r o f l u b p sh ih d e h s w a b ih]|
+%᾽:[p sh ih d e h s w a b ih l u b g r e c k i a p o s t r o f]|
+%῎:[p sh ih d e h s w a b ih i a k u t u s]|
+%῍:[p sh ih d e h s w a b ih i g r a v i s]|
+%῏:[p sh ih d e h s w a b ih i c y r k u m f l e k s u s]|
+%῾:[p sh ih d e h m o c n ih]|
+%῞:[p sh ih d e h m o c n ih i a k u t u s]|
+%῝:[p sh ih d e h m o c n ih i g r a v i s]|
+%῟:[p sh ih d e h m o c n ih i c y r k u m f l e k s u s]|
+%ι:[y o t a s u b s k r i p t u m]|
+%΅:[d y e r e z a i a k u t u s]|
+%῭:[d y e r e z a i g r a v i s]|
+%῁:[d y e r e z a i c y r k u m f l e k s u s]|
+%ʹ:[z n a k g r e c k y e y l i ch b ih]|
+%͵:[d o l n ih z n a k g r e c k y e y l i ch b ih];
