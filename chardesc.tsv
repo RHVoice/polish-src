@@ -57,6 +57,7 @@ Lower case	Upper case	Translit	spell	Notes
 ŭ	Ŭ	ł	u z łuczkiem	
 ĕ	Ĕ	e	e z łuczkiem	
 ĭ	Ĭ	i	i z łuczkiem	
+ʹ	ʹ	'	prim modyfikujący	Modifier Letter Prime	
 α	Α	a	alfa	
 ά	Ά	a	alfa akutus	
 β	Β	b	beta	
@@ -767,3 +768,19 @@ Lower case	Upper case	Translit	spell	Notes
 ῁	῁	¨	diereza i cjrkumfleksus	
 ʹ	ʹ	'	znak greckiej liczby	
 ͵	͵	‚	dolny znak greckiej liczby	
+ʼ	ʼ	’	apostrof modyfikujący	
+ͅ	ͅ	'	jota subskriptum dołączona do poprzedzającej litery	znak typu combining
+́	́	'	akutus nad poprzedzającą literą	znak typu combining
+̀	̀	'	grawis nad poprzedzającą literą	znak typu combining
+͂	͂	'	cjrkumfleksus nad poprzedzającą literą	znak typu combining
+̓	̓	'	apostrof lub przydech słaby nad poprzedzającą literą	znak typu combining
+̓	̓	'	przydech słaby lub apostrof nad poprzedzającą literą	znak typu combining
+̔	̔	'	przydech mocny nad poprzedzającą literą	znak typu combining
+̈	̈	'	diereza nad poprzedzającą literą	znak typu combining
+̈́	̈́	'	diereza i akutus nad poprzedzającą literą	znak typu combining
+̄	̄	'	makron nad poprzedzającą literą	znak typu combining
+̆	̆	'	brewis nad poprzedzającą literą	znak typu combining
+̑	̑	'	łuczek nad poprzedzającą literą	znak typu combining
+̂	̂	'	daszek nad poprzedzającą literą	znak typu combining
+̃	̃	'	tylda nad poprzedzającą literą	znak typu combining
+̒	̒	'	obrócony przecinek nad poprzedzającą literą	znak typu combining

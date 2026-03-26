@@ -1,9 +1,23 @@
 #!/bin/bash
-pushd $(dirname $0) >/dev/null
-rm tmp.att >/dev/null 2>&1
-echo "source $1.foma
-write att tmp.att
-quit" | foma &&
-../general/att2bin tmp.att ../../../data/languages/Polish/$1.fst
-rm tmp.att >/dev/null 2>&1
-popd >/dev/null
+set -euo pipefail
+
+pushd "$(dirname "$0")" >/dev/null
+trap 'rm -f tmp.att tmp.log; popd >/dev/null || true' EXIT
+
+rm -f tmp.att
+rm -f tmp.log
+
+printf 'source %s.foma\nwrite att tmp.att\nquit\n' "$1" | foma >tmp.log 2>&1
+cat tmp.log
+
+if grep -q 'Aborting\.' tmp.log; then
+  echo "foma reported an error while compiling $1.foma" >&2
+  exit 1
+fi
+
+if [ ! -s tmp.att ]; then
+  echo "foma did not produce tmp.att for $1.foma" >&2
+  exit 1
+fi
+
+../general/att2bin tmp.att "../../../data/languages/Polish/$1.fst"

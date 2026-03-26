@@ -60,6 +60,7 @@ define UnicodeLseq
 %ŭ:[u z w u ch k y e m]|
 %ĕ:[e z w u ch k y e m]|
 %ĭ:[i z w u ch k y e m]|
+%ʹ:[p r i m m o d ih f i k u y on c ih]|
 %α:[a l f a]|
 %ά:[a l f a a k u t u s]|
 %β:[b e t a]|
@@ -769,4 +770,20 @@ define UnicodeLseq
 %῭:[d y e r e z a i g r a v i s]|
 %῁:[d y e r e z a i c y r k u m f l e k s u s]|
 %ʹ:[z n a k g r e c k y e y l i ch b ih]|
-%͵:[d o l n ih z n a k g r e c k y e y l i ch b ih];
+%͵:[d o l n ih z n a k g r e c k y e y l i ch b ih]|
+%ʼ:[a p o s t r o f m o d ih f i k u y on c ih]|
+%ͅ:[y o t a s u b s k r i p t u m d o w on ch o n a d o p o p sh e dz a y on c e y l i t e r ih]|
+%́:[a k u t u s n a d p o p sh e dz a y on c on l i t e r on]|
+%̀:[g r a v i s n a d p o p sh e dz a y on c on l i t e r on]|
+%͂:[c y r k u m f l e k s u s n a d p o p sh e dz a y on c on l i t e r on]|
+%̓:[a p o s t r o f l u b p sh ih d e h s w a b ih n a d p o p sh e dz a y on c on l i t e r on]|
+%̓:[p sh ih d e h s w a b ih l u b a p o s t r o f n a d p o p sh e dz a y on c on l i t e r on]|
+%̔:[p sh ih d e h m o c n ih n a d p o p sh e dz a y on c on l i t e r on]|
+%̈:[d y e r e z a n a d p o p sh e dz a y on c on l i t e r on]|
+%̈́:[d y e r e z a i a k u t u s n a d p o p sh e dz a y on c on l i t e r on]|
+%̄:[m a k r o n n a d p o p sh e dz a y on c on l i t e r on]|
+%̆:[b r e v i s n a d p o p sh e dz a y on c on l i t e r on]|
+%̑:[w u ch e k n a d p o p sh e dz a y on c on l i t e r on]|
+%̂:[d a sh e k n a d p o p sh e dz a y on c on l i t e r on]|
+%̃:[t ih l d a n a d p o p sh e dz a y on c on l i t e r on]|
+%̒:[o b r u c o n ih p sh e ci i n e k n a d p o p sh e dz a y on c on l i t e r on];

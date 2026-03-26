@@ -85,9 +85,19 @@ word -> lseq || .#.  [y|Y|ó|Ó] _ ,,
 num -> sym || DecimalSeparator _ Digit+ num DecimalSeparator num,
  DecimalSeparator num Digit+ num DecimalSeparator _ ;
 
+define TokenTypeTag num|dig|sym|word|lseq ;
+
+source greekelision.foma
 source unicode_tok.foma
 
-regex UnicodeToNativeTranslitTok .o.
+define GeneralTokenizer 
+[[\TokenTypeTag]+] .o.
+UnicodeToNativeTranslitTok .o.
 Stage1 .o.
 Stage2 .o. 
 Stage3;
+
+define GreekElisionException [greekElisionSequence [0:word]] ;
+define Exception GreekElisionException ;
+
+regex Exception .P. GeneralTokenizer ;

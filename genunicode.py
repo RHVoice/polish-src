@@ -87,6 +87,11 @@ def getTokGraph(nativeStr, chType):
 				return graph
 	return nativeStr[:1]
 
+def escapeTokGraph(graph):
+	if len(graph)==1 and not graph.isalnum():
+		return "%"+graph
+	return graph
+
 def getGraphType(nativeStr, forcedType=None):
 	if forcedType is not None:
 		return forcedType
@@ -152,7 +157,7 @@ for ch in charsList:
 		errExit("Can not generate transcription for description  in line %d" %(lineNum))
 	chType=getGraphType(nativeStr, forcedType)
 	translitParts.append("[%"+lowcaseChar+"|%"+upcaseChar+"] -> {"+nativeStr+"} || _ ")
-	translitTokParts.append("[%"+lowcaseChar+"|%"+upcaseChar+"] -> "+getTokGraph(nativeStr, chType)+" || _ ")
+	translitTokParts.append("[%"+lowcaseChar+"|%"+upcaseChar+"] -> "+escapeTokGraph(getTokGraph(nativeStr, chType))+" || _ ")
 	downcaseParts.append("%"+upcaseChar+" -> %"+lowcaseChar+" || _ ")
 	spellParts.append("[[%"+lowcaseChar+"|%"+upcaseChar+"]:["+descStr+"]]")
 	lseqParts.append("%"+lowcaseChar+":["+lseqStr+"]")

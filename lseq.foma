@@ -55,8 +55,5 @@ source unicode_lseq.foma
 
 define TranscribeLetterSequence LetterLseq|UnicodeLseq -> || _ ;
 
-define FixSingleDelta [d e l t a]:[d e] -> || .#. _ .#. ;
-
 regex TranscribeLetterSequence .o.
-FixSingleDelta .o.
 procStressLseq .o. procStress2; 

@@ -60,6 +60,7 @@ define UnicodeSpell
 [[%ŭ|%Ŭ]:[u z łuczkiem]]|
 [[%ĕ|%Ĕ]:[e z łuczkiem]]|
 [[%ĭ|%Ĭ]:[i z łuczkiem]]|
+[[%ʹ|%ʹ]:[prim modyfikujący]]|
 [[%α|%Α]:[alfa]]|
 [[%ά|%Ά]:[alfa akutus]]|
 [[%β|%Β]:[beta]]|
@@ -769,4 +770,20 @@ define UnicodeSpell
 [[%῭|%῭]:[diereza i grawis]]|
 [[%῁|%῁]:[diereza i cjrkumfleksus]]|
 [[%ʹ|%ʹ]:[znak greckiej liczby]]|
-[[%͵|%͵]:[dolny znak greckiej liczby]];
+[[%͵|%͵]:[dolny znak greckiej liczby]]|
+[[%ʼ|%ʼ]:[apostrof modyfikujący]]|
+[[%ͅ|%ͅ]:[jota subskriptum dołączona do poprzedzającej litery]]|
+[[%́|%́]:[akutus nad poprzedzającą literą]]|
+[[%̀|%̀]:[grawis nad poprzedzającą literą]]|
+[[%͂|%͂]:[cjrkumfleksus nad poprzedzającą literą]]|
+[[%̓|%̓]:[apostrof lub przydech słaby nad poprzedzającą literą]]|
+[[%̓|%̓]:[przydech słaby lub apostrof nad poprzedzającą literą]]|
+[[%̔|%̔]:[przydech mocny nad poprzedzającą literą]]|
+[[%̈|%̈]:[diereza nad poprzedzającą literą]]|
+[[%̈́|%̈́]:[diereza i akutus nad poprzedzającą literą]]|
+[[%̄|%̄]:[makron nad poprzedzającą literą]]|
+[[%̆|%̆]:[brewis nad poprzedzającą literą]]|
+[[%̑|%̑]:[łuczek nad poprzedzającą literą]]|
+[[%̂|%̂]:[daszek nad poprzedzającą literą]]|
+[[%̃|%̃]:[tylda nad poprzedzającą literą]]|
+[[%̒|%̒]:[obrócony przecinek nad poprzedzającą literą]];
