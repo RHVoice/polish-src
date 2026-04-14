@@ -13,6 +13,26 @@
 # You should have received a copy of the GNU Lesser General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+source greekelision.foma
+
+define GreekGammaElision [greekGammaElisionSequence:greekGammaElision] ;
+define GreekDeltaElision [greekDeltaElisionSequence:greekDeltaElision] ;
+define GreekKappaElision [greekKappaElisionSequence:greekKappaElision] ;
+define GreekMuElision [greekMuElisionSequence:greekMuElision] ;
+define GreekNuElision [greekNuElisionSequence:greekNuElision] ;
+define GreekSigmaElision [greekSigmaElisionSequence:greekSigmaElision] ;
+define GreekTauElision [greekTauElisionSequence:greekTauElision] ;
+define GreekThetaElision [greekThetaElisionSequence:greekThetaElision] ;
+define GreekElision [
+GreekGammaElision |
+GreekDeltaElision |
+GreekKappaElision |
+GreekMuElision |
+GreekNuElision |
+GreekSigmaElision |
+GreekTauElision |
+GreekThetaElision ] ;
+
 define InitialTranscribe 
 a:a | 
 ą:on | 
@@ -253,9 +273,9 @@ q @-> {ku} || _ ,,
 x @-> k s || _ ;
 
 source stress.foma
-source unicodechars.foma
+source unicode_g2p.foma
 
-regex UnicodeToNativeTranslit .o.
+regex [GreekElision .P. UnicodeToNativeTranslit] .o.
 Stage1 .o.
 processMultigraphs1 .o.
 processMultigraphs2 .o.

@@ -182,7 +182,7 @@ define Symbol
 %✗ : [kropka w kształcie x] |
 %~:tylda ; 
 
-source unicodechars.foma
+source unicode_spell.foma
 
 regex 
 Letter | Digit | Whitespace | Punctuation | Symbol | UnicodeSpell ; 

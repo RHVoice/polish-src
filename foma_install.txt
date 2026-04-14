@@ -1,0 +1,5 @@
+Installing Foma 0.9.18:
+curl -LO https://snapshot.debian.org/archive/debian/20200709T205112Z/pool/main/f/foma/foma_0.9.18+r243-8_amd64.deb
+curl -LO https://snapshot.debian.org/archive/debian/20200709T205112Z/pool/main/f/foma/libfoma0_0.9.18+r243-8_amd64.deb
+sudo apt install ./foma_0.9.18+r243-8_amd64.deb  ./libfoma0_0.9.18+r243-8_amd64.deb
+sudo apt-mark hold foma

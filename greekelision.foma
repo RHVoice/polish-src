@@ -1,0 +1,30 @@
+# Greek elision helpers shared by tokenization and g2p.
+
+define GreekElisionApos [%'|%‘|%’|%ʼ|%᾽|%᾿] ;
+define GreekGamma [%γ|%Γ] ;
+define GreekDelta [%δ|%Δ] ;
+define GreekKappa [%κ|%Κ] ;
+define GreekMu [%μ|%Μ] ;
+define GreekNu [%ν|%Ν] ;
+define GreekSigma [%σ|%Σ|%ς] ;
+define GreekTau [%τ|%Τ] ;
+define GreekTheta [%θ|%Θ] ;
+
+define greekGammaElisionSequence [GreekGamma GreekElisionApos] ;
+define greekDeltaElisionSequence [GreekDelta GreekElisionApos] ;
+define greekKappaElisionSequence [GreekKappa GreekElisionApos] ;
+define greekMuElisionSequence [GreekMu GreekElisionApos] ;
+define greekNuElisionSequence [GreekNu GreekElisionApos] ;
+define greekSigmaElisionSequence [GreekSigma GreekElisionApos] ;
+define greekTauElisionSequence [GreekTau GreekElisionApos] ;
+define greekThetaElisionSequence [GreekTheta GreekElisionApos] ;
+
+define greekElisionSequence [
+greekGammaElisionSequence |
+greekDeltaElisionSequence |
+greekKappaElisionSequence |
+greekMuElisionSequence |
+greekNuElisionSequence |
+greekSigmaElisionSequence |
+greekTauElisionSequence |
+greekThetaElisionSequence ] ;

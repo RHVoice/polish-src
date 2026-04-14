@@ -14,11 +14,48 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #  "w" and "z" should be pronounced as letters, not words,  when such word is only one in the utterance.
-
 define WZConvert [
 v: [v u1] |
 z:[ z e1 t]]
 @-> || .#. _ .#.;
 
+define WordBoundary %- | %# ;
+define GreekElisionVowel a0 | a1 | on0 | on1 | e0 | e1 | en0 | en1 | i0 | i1 | o0 | o1 | u0 | u1 | ih0 | ih1 ;
+define GreekElisionVocalicStart GreekElisionVowel | [y GreekElisionVowel] ;
+define GreekElisionWordStart GreekElisionVocalicStart | [h GreekElisionVocalicStart] ;
 
-regex WZConvert;
+define GreekGammaElisionBeforeVowel [greekGammaElision:g] @-> || _ [WordBoundary GreekElisionWordStart] ;
+define GreekDeltaElisionBeforeVowel [greekDeltaElision:d] @-> || _ [WordBoundary GreekElisionWordStart] ;
+define GreekKappaElisionBeforeVowel [greekKappaElision:k] @-> || _ [WordBoundary GreekElisionWordStart] ;
+define GreekMuElisionBeforeVowel [greekMuElision:m] @-> || _ [WordBoundary GreekElisionWordStart] ;
+define GreekNuElisionBeforeVowel [greekNuElision:n] @-> || _ [WordBoundary GreekElisionWordStart] ;
+define GreekSigmaElisionBeforeVowel [greekSigmaElision:s] @-> || _ [WordBoundary GreekElisionWordStart] ;
+define GreekTauElisionBeforeVowel [greekTauElision:t] @-> || _ [WordBoundary GreekElisionWordStart] ;
+define GreekThetaElisionBeforeVowel [greekThetaElision:[t h]] @-> || _ [WordBoundary GreekElisionWordStart] ;
+
+define GreekGammaElisionFallback [greekGammaElision:[g a0 m m a1]] @-> || _ ;
+define GreekDeltaElisionFallback [greekDeltaElision:[d e0 l t a1]] @-> || _ ;
+define GreekKappaElisionFallback [greekKappaElision:[k a0 p p a1]] @-> || _ ;
+define GreekMuElisionFallback [greekMuElision:[m i1]] @-> || _ ;
+define GreekNuElisionFallback [greekNuElision:[n u1]] @-> || _ ;
+define GreekSigmaElisionFallback [greekSigmaElision:[s i0 g m a1]] @-> || _ ;
+define GreekTauElisionFallback [greekTauElision:[t a0 u1]] @-> || _ ;
+define GreekThetaElisionFallback [greekThetaElision:[t h e0 t a1]] @-> || _ ;
+
+regex WZConvert .o.
+GreekGammaElisionBeforeVowel .o.
+GreekDeltaElisionBeforeVowel .o.
+GreekKappaElisionBeforeVowel .o.
+GreekMuElisionBeforeVowel .o.
+GreekNuElisionBeforeVowel .o.
+GreekSigmaElisionBeforeVowel .o.
+GreekTauElisionBeforeVowel .o.
+GreekThetaElisionBeforeVowel .o.
+GreekGammaElisionFallback .o.
+GreekDeltaElisionFallback .o.
+GreekKappaElisionFallback .o.
+GreekMuElisionFallback .o.
+GreekNuElisionFallback .o.
+GreekSigmaElisionFallback .o.
+GreekTauElisionFallback .o.
+GreekThetaElisionFallback;
