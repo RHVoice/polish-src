@@ -14,3 +14,15 @@ For packages supporting earlier engines, run `./foma2fst g2p --legacy`
 as the last build step, including after `./chardescupdate`. This replaces
 the same output file with one composed network. Older engines would read
 only the first part of the two-part file.
+
+## Pronunciation exceptions
+
+Use `data/languages/Polish/userdict/src/dict.txt` for initialisms, names,
+stress overrides and spelling changes. For example, `s(i=j)est*` keeps
+*siesta* and its inflections in one word. An ampersand creates a new word
+with its own stress and grammatical role. Avoid it inside a single word.
+
+The dictionary sees the original spelling, before Unicode transliteration.
+For rules that depend on phonetic context or need to cover transliterated
+input, edit `exceptions.foma` and rebuild G2P. The separate Ancient Greek
+dictionary handles Greek spelling and diacritics before transliteration.
