@@ -90,6 +90,8 @@ define FlagExceptions ih @-> ih2 || {ant} _ VowelPhonem,,
 .#. (n i e) o _ \i ,
 # nadzorca, nadzwyczaj, not [nadzie nadze nadzy ]
 {na} _ \[e|i|ih],
+# podzadanie, podzadania, podzadań
+p o _ a d a [n|ni],
 # podzakres, podzamcze, podzamkowy:
 p o _ a [k|m],
 # podzwrotnikowy
@@ -125,8 +127,9 @@ NotAfterQua _ s [.#.|\[t|k]],
 k _ r,
 # epsilon, ypsilon
 p _ l ,
-# impossible, not aeropressie
-s _ \e,
+# Hard s in impossible and Rossija, soft in -ssie- and -ssij- (y = j).
+s _ \[e|y],
+s _ y VowelPhonem,
 # pepsi:
 p e p _ ,
 # sim, not psim, not cieplusimi
