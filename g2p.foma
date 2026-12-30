@@ -142,8 +142,10 @@ dzh2 @-> d zh || _ ;
 define SofteningConsonantPhonem [c|ch|f|h|k|p|s|sh|si|t] ;
 define Softening [
 v:f|
-z: s|
 zh:sh] ;
+
+# Keep the longer "quasi" rule ahead of overlapping "si" exceptions.
+define NotAfterQua [.#. | \a | [.#. | \u] a | [.#. | \q] u a] ;
 
 define FlagExceptions 
 #antyatom, antyenergetyczny, antyimport, antyoksydant, antyustrojowy:
@@ -175,13 +177,13 @@ p o _ e ,,
 #si not converted to "si":
 {si} @-> si2 ||
 #sigm, sign, siglum, pleksiglas:
-_ g [l|m|n],
+NotAfterQua _ g [l|m|n],
 #silikon, silicon, not silnik:
-_ l i [c|k],
+NotAfterQua _ l i [c|k],
 #sinus, singiel, single, sinolog, not sina, sinego, sinów...:
-_ n [ g |{olo} | [ u s ]],
+NotAfterQua _ n [ g |{olo} | [ u s ]],
 #aksis aksisie not basista, not nosiska
- _ s [.#.|\[t|k]],
+NotAfterQua _ s [.#.|\[t|k]],
  #eliksir
  k _ r,
 #epsilon, ypsilon
@@ -193,7 +195,7 @@ p e p _ ,
 #sim, not psim, not cieplusimi
 .#. _ m,
 #sizal, sizalami, not bruksizm, marksizować, psiząb...
-_ z [\on&\m&\o],,
+NotAfterQua _ z [\on&\m&\o],,
 #"z i", not convert to zi:
 {zi} @-> zi2 ||
 #*bezi (not bezik*)
@@ -231,6 +233,10 @@ zi2:[z i] |
 zh2:zh ] @-> || _ ;
 
 define Stage2 
+# Leave z before i to the longer zi rules.
+z @-> s || SofteningConsonantPhonem _ \i ,
+ _ SofteningConsonantPhonem,
+ \.#. _ .#. ,,
 Softening @-> || SofteningConsonantPhonem _ ,
  _ SofteningConsonantPhonem,
  \.#. _ .#. ,,
@@ -252,8 +258,10 @@ Softening @-> || SofteningConsonantPhonem _ ,
 .#. (n i e) _ m [.#.|a|on|en|i|n|o|u|ih],
 #zip*
 .#. _ p,,
-#e.g. historia to historja:
-i @-> y || _ VowelPhonem ,,
+# historia -> historja, except when i belongs to ci, ni, si, zi, dzi or klie:
+i @-> y || [.#.|\[c|n|s|z|dz|l]] _ VowelPhonem,
+[.#.|\k] l _ VowelPhonem,
+k l _ [VowelPhonem - e] ,,
 #e.g.: zaczął=zaczoł, zaczęła=zaczeła:
 [on : o |
 en: e] @-> || _ w ,,
