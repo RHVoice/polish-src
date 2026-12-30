@@ -141,6 +141,7 @@ source unicode_g2p.foma
 regex [GreekElision .P. UnicodeToNativeTranslit];
 
 regex Stage1 .o.
+SplitPrefixDz .o.
 processMultigraphs1 .o.
 processMultigraphs2 .o.
 processMultigraphs3 .o.

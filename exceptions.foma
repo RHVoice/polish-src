@@ -16,8 +16,16 @@
 # These rules operate on Stage1 symbols, after Unicode transliteration.
 # Keep overlapping contexts explicit for Foma 0.10.
 
+# Keep the prefix and stem in the same word for stress assignment.
+# Split dz in śródz- and przedzawał- before the normal zi rules.
+define SplitPrefixDz dz -> d z ||
+.#. si r u _ ,
+.#. p r z e _ a v a w ;
+
 # Mark rz and dż that should be pronounced as two consonants.
 define processMultigraphs1 {rz} @-> rz ||
+# Murzasichle
+.#. {mu} _ a s i h l ,
 # zamarza, marzli, marzł, marznie...
 {ma} _ a|l|w|n|ni ,
 # mierzi, obmierzł, zmierzły, not mierzy, mierz...
@@ -30,6 +38,9 @@ e _ a t z ,
 {supe}| {hipe} | [c ih b e] _ ,,
 # d ż, nie dż:
 [d ż] @-> dzh2 ||
+# nadżerka, nadżuchwowy, skądże
+.#. {na} _ ,
+.#. s k on _ e .#. ,
 # budże*
 {bu} _ e,
 # nadżarcie, nadżerka, podżartować:
@@ -64,6 +75,13 @@ dzh2 @-> d zh || _ ;
 # Keep the longer "quasi" rule ahead of overlapping "si" exceptions.
 define NotAfterQua [.#. | \a | [.#. | \u] a | [.#. | \q] u a] ;
 
+# Word-final contexts for a hard s before i. Use Stage1 symbols here,
+# including zh for rz after the multigraph rules.
+define MaksimEnding m [{um} | a | u v | {om} | {ami} | {ah}] ;
+define SitarEnding t a [r (a | ih | u v) | zh e] ;
+define SilosEnding {los} (u | {ie} | {ovi} | {ah} | {ami} | {em} | ih | u v) ;
+define SidneyEnding d n e ih (a | {em} | {ami} | {ah} | u | {ovi}) ;
+
 # Protect exceptions through Stage2, starting with anty- before a vowel.
 define FlagExceptions ih @-> ih2 || {ant} _ VowelPhonem,,
 # d z, not dz:
@@ -92,6 +110,9 @@ p o _ e ,,
 .#. o _ p ,,
 # si not converted to "si":
 {si} @-> si2 ||
+# maksimum, maksima, sitar, sirtaki, silos, Sidney
+.#. {mak} _ MaksimEnding .#. ,
+.#. _ [SitarEnding | {rtaki} | SilosEnding | SidneyEnding] .#. ,
 # sigm, sign, siglum, pleksiglas:
 NotAfterQua _ g [l|m|n],
 # silikon, silicon, not silnik:
