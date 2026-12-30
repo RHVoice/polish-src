@@ -26,3 +26,16 @@ The dictionary sees the original spelling, before Unicode transliteration.
 For rules that depend on phonetic context or need to cover transliterated
 input, edit `exceptions.foma` and rebuild G2P. The separate Ancient Greek
 dictionary handles Greek spelling and diacritics before transliteration.
+
+## Transcription tests
+
+Run `./checktrans` after rebuilding the rules or editing the dictionary.
+Both suites use one `input=expected` pair per line.
+
+- `checktrans-tests.ini` checks the phoneme sequence.
+- `checktrans-prosody.ini` also checks stress and word boundaries using
+  `RHVoice-transcribe-sentences -s -b '#'`. Append `1` to a stressed vowel
+  and separate words with ` # `, as in `Dzień dobry=dzi e1 ni # d o1 b r ih`.
+
+To test a different data directory, set `RHVOICE_DATA_PATH` to the directory
+containing `languages` and `voices`.
