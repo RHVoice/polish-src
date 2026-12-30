@@ -283,8 +283,11 @@ x @-> k s || _ ;
 source stress.foma
 source unicode_g2p.foma
 
-regex [GreekElision .P. UnicodeToNativeTranslit] .o.
-Stage1 .o.
+# Keep the Unicode alphabet out of the phonetic network. foma2fst stores
+# these two networks in execution order in one RHVoice FST.
+regex [GreekElision .P. UnicodeToNativeTranslit];
+
+regex Stage1 .o.
 processMultigraphs1 .o.
 processMultigraphs2 .o.
 processMultigraphs3 .o.
