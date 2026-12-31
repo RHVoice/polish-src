@@ -18,8 +18,8 @@ only the first part of the two-part file.
 ## Pronunciation exceptions
 
 Use `data/languages/Polish/userdict/src/dict.txt` for initialisms, names,
-stress overrides and spelling changes. For example, `s(i=j)est*` keeps
-*siesta* and its inflections in one word. An ampersand creates a new word
+stress overrides and spelling changes. For example, `s(i=j)est{a,y}*` keeps
+*siesta* and *siesty* in one word. An ampersand creates a new word
 with its own stress and grammatical role. Avoid it inside a single word.
 
 The dictionary sees the original spelling, before Unicode transliteration.

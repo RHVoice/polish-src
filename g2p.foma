@@ -80,7 +80,7 @@ define ConsonantPhonem [b|c|ch|ci|d|dz|dzi|dzh|f|g|h|y|k|l|w|m|n|ni|p|r|s|sh|si|
 
 source exceptions.foma
 
-define SofteningConsonantPhonem [c|ch|ci|f|h|k|p|s|sh|si|t] ;
+define SofteningConsonantPhonem [c|ch|f|h|k|p|s|sh|si|t] ;
 define Softening [
 v:f|
 zh:sh] ;
@@ -88,11 +88,13 @@ zh:sh] ;
 define Stage2 
 # Leave z before i to the longer zi rules.
 z @-> s || SofteningConsonantPhonem _ \i ,
- _ SofteningConsonantPhonem,
+ _ [SofteningConsonantPhonem|ci],
  \.#. _ .#. ,,
 Softening @-> || SofteningConsonantPhonem _ ,
- _ SofteningConsonantPhonem,
+ _ [SofteningConsonantPhonem|ci],
  \.#. _ .#. ,,
+# ćwierć, ćwiczyć. Only w: z stays voiced in pięćzłotowy.
+v @-> f || ci _ ,,
  #Before vowel:
 [{ci}: ci | 
 {ni}: ni | 
@@ -141,6 +143,7 @@ source unicode_g2p.foma
 regex [GreekElision .P. UnicodeToNativeTranslit];
 
 regex Stage1 .o.
+KeepDz .o.
 SplitPrefixDz .o.
 processMultigraphs1 .o.
 processMultigraphs2 .o.

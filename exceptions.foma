@@ -16,6 +16,17 @@
 # These rules operate on Stage1 symbols, after Unicode transliteration.
 # Keep overlapping contexts explicit for Foma 0.10.
 
+# Keep dz in one piece where the rules below and in FlagExceptions would split it.
+define KeepDz dz -> dz3 ||
+# dzwon, dzwonić, dzwaniać after any prefix: podzwonne, przedzwonić, nadzwonić
+_ v [a|o] [n|ni] ,
+# dzyń, dzyndzel: podzyndzać
+_ ih [n dz|ni] ,
+# przędza, przędzalnia, przędzarka typed without the ogonek
+.#. (n i e) p r z e _ [(a|ih|on|en|o|{om}|{ami}|{ah}) .#. | a l [n|ni] | a r [k|c|e k]] ,
+# podzękować typed without i
+.#. (n i e) p o _ en k ;
+
 # Keep the prefix and stem in the same word for stress assignment.
 # Split dz in śródz-, przedz- (not przedział, przedzierać) and przedzim-
 # before the normal zi rules.
@@ -93,8 +104,10 @@ define FlagExceptions ih @-> ih2 || {ant} _ VowelPhonem,,
 .#. (n i e) o _ \i ,
 # nadzorca, nadzwyczaj, not [nadzie nadze nadzy ]
 {na} _ \[e|i|ih],
-# podzadanie, podzbiór, podzlecić, podzapytanie, not podział
+# podzbiór, podzlecić, podzapytanie, not podział
 .#. (n i e) p o _ \i ,
+# podzadanie, podzadań, also in compounds such as mikropodzadanie
+p o _ a d a [n|ni],
 # podzakres, podzamcze, podzamkowy:
 p o _ a [k|m],
 # podzwrotnikowy
@@ -170,6 +183,7 @@ dz2:[d z] |
 dzi2:[d zi] |
 dzi3:[d zi i] |
 dzh2:[d zh] |
+dz3:dz |
 si2: [s i] |
 v2 : v |
 ih2: ih |
