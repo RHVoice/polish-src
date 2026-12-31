@@ -39,3 +39,13 @@ Both suites use one `input=expected` pair per line.
 
 To test a different data directory, set `RHVOICE_DATA_PATH` to the directory
 containing `languages` and `voices`.
+
+## Number tests
+
+Run `./checknumbers` with Python 3, `foma` and `flookup` on your PATH.
+It compiles `numbers.foma` in a temporary directory and checks 1–999
+on their own and at each scale from *tysiąc* through *bilion*. Separate
+cases cover mixed groups, leading zeros, the digit limit and punctuation.
+
+The test compares concatenated word forms. Use `./checktrans` after
+rebuilding the FSTs to check tokenization and pronunciation in RHVoice.

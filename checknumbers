@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Check numbers.foma directly against Polish cardinal number forms."""
+
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+# Preserve the pronunciation spellings used for numeric input.
+UNITS = [""] + "jeden dwa trzy cztery pięć sześć siedem osiem dziewięć".split()
+TEENS = ("dziesięć jedenaście dwanaście trzynaście czternaście pietnaście "
+         "szesnaście siedemnaście osiemnaście dziewietnaście").split()
+TENS = ["", ""] + ("dwadzieścia trzydzieści czterdzieści piędziesiąt sześdziesiąt "
+                   "siedemdziesiąt osiemdziesiąt dziewiędziesiąt").split()
+HUNDREDS = [""] + ("sto dwieście trzysta czterysta pięćset sześset "
+                   "siedemset osiemset dziewięćset").split()
+SCALES = [
+    ("tysiąc", "tysiące", "tysięcy"),
+    ("milion", "miliony", "milionów"),
+    ("miliard", "miliardy", "miliardów"),
+    ("bilion", "biliony", "bilionów"),
+]
+
+
+def cases():
+    for n in range(1, 1000):
+        hundreds, rest = divmod(n, 100)
+        tens, units = divmod(rest, 10)
+        words = HUNDREDS[hundreds] + (TEENS[units] if tens == 1 else TENS[tens] + UNITS[units])
+        yield str(n), words
+        for power, (one, few, many) in enumerate(SCALES, 1):
+            if n == 1:
+                result = one
+            elif 2 <= units <= 4 and tens != 1:
+                result = words + few
+            else:
+                result = words + many
+            yield str(n * 1000**power), result
+
+    # flookup concatenates output symbols. Check interactions between groups
+    # explicitly, including skipped groups and a final standalone one.
+    yield "1001000", "miliontysiąc"
+    yield "2001001", "dwamilionytysiącjeden"
+    yield "5001000", "pięćmilionówtysiąc"
+    yield "1000001000", "miliardtysiąc"
+    yield "1001001001001", "bilionmiliardmiliontysiącjeden"
+    yield "1021012003", "miliarddwadzieściajedenmilionówdwanaścietysięcytrzy"
+    yield "01", "zerojeden"
+    yield "001000", "zerozerotysiąc"
+    yield "021000", "zerodwadzieściajedentysięcy"
+    for length in (1, 2, 15):
+        yield "0" * length, "zero" * length
+    yield "1" + "0" * 15, "+?"  # The tokenizer spells out 16-digit strings.
+    yield "-", "minus"
+    yield "−", "minus"
+    yield "+", "plus"
+    yield ",", "przecinek"
+    yield ".", "kropka"
+
+
+def main():
+    tests = list(cases())
+    with tempfile.TemporaryDirectory() as work:
+        shutil.copy(Path(__file__).with_name("numbers.foma"), work)
+        subprocess.run(["foma", "-q", "-e", "source numbers.foma", "-e",
+                        "save stack numbers.bin", "-s"], cwd=work, check=True)
+        output = subprocess.check_output(
+            ["flookup", "-i", "-x", "numbers.bin"], cwd=work, encoding="utf-8",
+            input="".join(value + "\n" for value, _ in tests),
+        )
+
+    results = output.rstrip("\n").split("\n\n")
+    if len(results) != len(tests):
+        sys.exit(f"Expected {len(tests)} results, got {len(results)}")
+    failures = 0
+    for (value, expected), actual in zip(tests, results):
+        if actual != expected:
+            failures += 1
+            if failures <= 10:
+                print(f"{value}: expected {expected!r}, got {actual!r}", file=sys.stderr)
+    if failures:
+        sys.exit(f"numbers.foma failed {failures} of {len(tests)} tests.")
+    print(f"numbers.foma passed all {len(tests)} tests.")
+
+
+if __name__ == "__main__":
+    main()
