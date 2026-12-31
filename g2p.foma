@@ -139,14 +139,13 @@ q @-> {ku} || _ ,,
 #x na ks:
 x @-> k s || _ ;
 
-source stress.foma
 source unicode_g2p.foma
 
 # Keep the Unicode alphabet and the stress rules out of the phonetic network.
-# foma2fst stores these three networks in execution order in one RHVoice FST.
+# foma2fst stores these six networks in execution order in one RHVoice FST.
 regex [GreekElision .P. UnicodeToNativeTranslit];
 
-regex CompoundSeam .o.
+define Phones CompoundSeam .o.
 EnglishW .o.
 Stage1 .o.
 KeepDz .o.
@@ -157,6 +156,22 @@ processMultigraphs3 .o.
 FlagExceptions .o.
 Stage2 .o.
 UnflagExceptions;
+regex Phones;
 
-regex procStressG2p .o.
+# The words of nouns-liscie.foma as phonemes, without -ście.
+source nouns-liscie.foma
+define NotPastTensePhones [[NotPastTense .o. Phones].2 .o. [?* si:0 ci:0 e:0]].2 ;
+# The words of nouns-yka.foma as phonemes. The stems can have any prefix.
+source nouns-yka.foma
+define ThirdPhones [[?* [[YkaForms(YkaStem) | ThirdStem] .o. Phones].2] - NotThird] |
+[[({nie}) [YkaForms(YkaWord) | ThirdWord]] .o. Phones].2 ;
+source stress.foma
+source wordstress.foma
+regex markThird;
+
+regex markEnding;
+
+regex markWeakVowel;
+
+regex placeStress .o.
 procStress2;

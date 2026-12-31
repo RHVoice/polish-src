@@ -9,26 +9,32 @@ fi
 
 work=$(mktemp -d .foma-XXXXXXXX)
 trap 'rm -rf -- "$work"' EXIT
-parts=("$work/main.att")
+# The networks which g2p.foma leaves on the stack, in execution order.
+networks=(main)
 if [[ $1 == g2p && $# == 1 ]]; then
-  parts=("$work/input.att" "$work/phones.att" "$work/main.att")
+  networks=(input phones third endings vowels main)
 fi
+parts=()
+for name in "${networks[@]}"; do
+  parts+=("$work/$name.att")
+done
 
 {
   printf 'source %s.foma\n' "$1"
-  if [[ $1 == g2p ]]; then
-    # Foma puts the last regex on top. RHVoice needs the input network first.
-    echo 'turn stack'
-    if [[ ${2:-} == --legacy ]]; then
-      echo 'compose net'
-    else
-      printf 'write att %s\npop stack\n' "${parts[@]:0:2}"
-    fi
+  if [[ ${2:-} == --legacy ]]; then
+    # Without a regular expression, define takes the network from the stack.
+    printf 'define Main\ndefine Vowels\ndefine Endings\ndefine Third\ndefine PhonesPart\ndefine Input\n'
+    echo 'regex Input .o. PhonesPart .o. Third .o. Endings .o. Vowels .o. Main;'
   fi
-  printf 'write att %s/main.att\nquit\n' "$work"
+  # The last network is on top of the stack.
+  for ((i = ${#parts[@]} - 1; i >= 0; i--)); do
+    printf 'write att %s\n' "${parts[i]}"
+    if ((i > 0)); then echo 'pop stack'; fi
+  done
+  echo quit
 } | foma 2>&1 | tee "$work/log"
 
-if grep -Eq 'Aborting\.|Not enough networks|syntax error' "$work/log"; then
+if grep -Eq 'Aborting\.|Not enough networks|syntax error|[Ss]tack is empty' "$work/log"; then
   echo "Foma reported an error while compiling $1.foma" >&2
   exit 1
 fi

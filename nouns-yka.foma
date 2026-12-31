@@ -1,0 +1,79 @@
+# Words with the stress on the third syllable from the end in the model norm:
+# muzyka, polityka, opera, ryzyko, uniwersytet, czterysta. wordstress.foma uses them.
+
+# Nouns in -ika and -yka. Any prefix may stand before them: matematyka, biofizyka,
+# agroturystyka. Not listed, because they have the regular stress: motyka, osika,
+# tunika, rubryka, pijatyka, bijatyka, filipika and names such as Weronika.
+define YkaStem [
+{judaik} | {archaik} | {fotowoltaik} | {mozaik} | {prozaik} | {arabik} |
+{grafik} | {trafik} | {hieroglifik} | {dermatoglifik} | {litoglifik} |
+{trofik} | {orfik} | {kufik} | {specyfik} | {tragik} | {agogik} | {logik} |
+{georgik} | {liturgik} | {psychik} | {publik} | {encyklik} | {metallik} |
+{symbolik} | {melancholik} | {majolik} | {bukolik} | {replik} | {duplik} |
+{suplik} | {tryplik} | {hydraulik} | {bazylik} | {dynamik} | {ceramik} |
+{grafemik} | {morfemik} | {polemik} | {fonemik} | {proksemik} | {mimik} |
+{homonimik} | {synonimik} | {toponimik} | {hydronimik} | {oftalmik} |
+{azbomik} | {proteomik} | {heroikomik} | {metabolomik} | {reaganomik} |
+{genomik} | {fizjognomik} | {ergonomik} | {fizjonomik} | {ekonomik} |
+{hydromik} | {fotochromik} | {transkryptomik} | {termik} | {formik} |
+{sejsmik} | {rytmik} | {mechanik} | {botanik} | {lituanik} | {kriogenik} |
+{eugenik} | {kalistenik} | {eutenik} | {technik} | {klinik} | {nukleonik} |
+{napoleonik} | {symfonik} | {hydrofonik} | {elektrofonik} | {paktofonik} |
+{bionik} | {krionik} | {psionik} | {awionik} | {tesalonik} | {polonik} |
+{pasamonik} | {mnemonik} | {gnomonik} | {harmonik} | {pneumonik} | {fononik} |
+{akwaponik} | {hydroponik} | {aeroponik} | {hydronik} | {cyfronik} |
+{eutyfronik} | {kronik} | {mechatronik} | {animatronik} | {elektronik} |
+{spintronik} | {robotronik} | {psychotronik} | {biotronik} | {chemotronik} |
+{technotronik} | {agrotronik} | {fitotronik} | {piezotronik} | {tekstronik} |
+{diatonik} | {pentatonik} | {heptatonik} | {subtonik} | {tektonik} |
+{sylabotonik} | {fotonik} | {supertonik} | {ekskomunik} | {heroik} | {hipik} |
+{tropik} | {hippik} | {mastik} | {nastik} | {mikrofluidyk} | {heraldyk} |
+{melodyk} | {elektrodyk} | {metodyk} | {eurydyk} | {jurydyk} | {fabryk} |
+{superbryk} | {ameryk} | {ezoteryk} | {afryk} | {liryk} | {metaforyk} |
+{alegoryk} | {kaloryk} | {armoryk} | {aleatoryk} | {awiatoryk} |
+{translatoryk} | {deklamatoryk} | {kombinatoryk} | {retoryk} | {motoryk} |
+{historyk} | {merytoryk} | {papryk} | {metryk} | {elektryk} | {dioptryk} |
+{katoptryk} | {gastryk} | {klasyk} | {leksyk} | {akrobatyk} | {awiatyk} |
+{scjatyk} | {gramatyk} | {emblematyk} | {problematyk} | {telematyk} |
+{kinematyk} | {fonematyk} | {noematyk} | {glossematyk} | {tematyk} |
+{frazematyk} | {pragmatyk} | {dogmatyk} | {paradygmatyk} | {dalmatyk} |
+{idiomatyk} | {aksjomatyk} | {dyplomatyk} | {chromatyk} | {somatyk} |
+{fantomatyk} | {automatyk} | {informatyk} | {performatyk} | {pneumatyk} |
+{protoplazmatyk} | {melizmatyk} | {numizmatyk} | {preparatyk} | {hieratyk} |
+{statyk} | {innowatyk} | {etyk} | {analityk} | {enklityk} | {proklityk} |
+{polityk} | {dydaktyk} | {galaktyk} | {profilaktyk} | {praktyk} | {taktyk} |
+{lektyk} | {eutektyk} | {perytektyk} | {arktyk} | {perystaltyk} | {kantyk} |
+{mantyk} | {ornamentyk} | {autentyk} | {inwentyk} | {ortodontyk} | {robotyk} |
+{makrobiotyk} | {probiotyk} | {eubiotyk} | {semiotyk} | {demotyk} |
+{biocenotyk} | {erotyk} | {biurotyk} | {egzotyk} | {haptyk} | {organoleptyk} |
+{septyk} | {apokaliptyk} | {gliptyk} | {ekliptyk} | {optyk} | {bombastyk} |
+{stochastyk} | {elastyk} | {scholastyk} | {plastyk} | {mastyk} | {gimnastyk} |
+{spastyk} | {fantastyk} | {swastyk} | {gestyk} | {istyk} | {diagnostyk} |
+{psychognostyk} | {prognostyk} | {kaustyk} | {akustyk} | {rustyk} | {ystyk} |
+{nautyk} | {atrybutyk} | {eutyk} | {krytyk} | {meteorytyk} | {pribałtyk} |
+{kinezyk} | {fizyk} | {muzyk}
+] ;
+# Only whole words: latarnik, sklepik, chomik, kompanik, batonik, laptopik, kaplica,
+# medalionik are regular.
+define YkaWord [
+{arnik} | {tonik} | {epik} | {omik} | {panik} | {italik} | {topik} |
+{sylabik} | {aplik} | {jonik} | {komik}
+] ;
+# muzyki, muzyce, muzykom, muzykach and muzyka, muzykiem, muzyków, muzycy of muzyk,
+# but not muzykami, muzykowi, which have one more syllable.
+define YkaEnding [a|i|ę|ą|o|u|{om}|{ach}|{iem}|{ów}] ;
+define YkaForms(X) [X YkaEnding] | [[X .o. [?* k:c]].2 [e|y]] ;
+
+# Other words. The forms which are longer than the nominative are regular:
+# prezydenta, uniwersytetu, ryzykami, czterystoma, rzeczypospolitej.
+define ThirdWord [{oper} [a|y|{ze}|ę|ą|o|{om}|{ach}]] | [{regu} [{ła}|{ły}|{le}|{łę}|{łą}|{ło}|{łom}|{łach}]] |
+[{ryzyk} [o|a|u|{iem}|{om}|{ach}]] | [{rzeczpospolit} [a|ą|o|{ej}]] | [{jerozolim} [a|y|{ie}|ę|ą|o]] |
+[({eks}|{wice}) {prezydent}] | [({pod}) {komitet}] | {uniwersytet} | {minimum} | {maksimum} | {maximum} |
+{tabernakulum} | {metallica} | {arabica} | {polonica} | {judaica} | {lituanica} | {jeruzalem} | {żigolo} | {musical} | {happening} | {michigan} | {connecticut} | {arkansas} |
+# siedemset, siedmiuset, kilkaset, czterysta, czterystu
+[[{siedem}|{siedmiu}|{osiem}|{ośmiu}|{dziewięć}|{dziewięciu}|{pięciu}|{sześciu}|{kilka}|{kilku}|{parę}|{paru}|
+{ile}|{ilu}|{ileś}|{iluś}|{tyle}|{tylu}] {set}] | [{czteryst} [a|u]] ;
+# tysiąckroć, kilkakroć, ilekroć
+define ThirdStem {kroć} ;
+# The verb przetykać and the noun przetyk end like etyka.
+define NotThird (n i e) (p o) p sh e t ih k ?* ;

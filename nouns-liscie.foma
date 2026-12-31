@@ -1,0 +1,87 @@
+# Nouns, adjectives and adverbs in -liście and -łyście which look like verbs in
+# the past tense: specjaliście, ewangeliście, mgliście. They keep the stress
+# on the last but one syllable. All of them can also start with nie-.
+# cieliście is missing on purpose: it sounds like cięliście, which is far more common.
+define NotPastTense (n i e) [
+{aborcjonaliście} | {absurdaliście} | {akcjonaliście} | {aktualiście} |
+{akwareliście} | {alterglobaliście} | {altowioliście} | {amoraliście} |
+{ampfutboliście} | {anarchokapitaliście} | {anarchosyndykaliście} |
+{angeliście} | {angliście} | {animaliście} | {animalkuliście} | {annaliście} |
+{antyfederaliście} | {antyglobaliście} | {antyimperialiście} |
+{antyintelektualiście} | {antykapitaliście} | {antykolonialiście} |
+{antynacjonaliście} | {antynataliście} | {antyrojaliście} |
+{antytradycjonaliście} | {arealiście} | {arkabaliście} | {arkbaliście} |
+{arkubaliście} | {aseksualiście} | {atonaliście} | {automobiliście} |
+{awaliście} | {baseballiście} | {basetliście} | {bataliście} | {bejsboliście} |
+{bezliście} | {bibliście} | {birofiliście} | {biseksualiście} | {biuraliście} |
+{brutaliście} | {centraliście} | {chciejliście} | {checkliście} | {chłyście} |
+ {crawliście} | {cykliście} | {cymbaliście} | {cywiliście} |
+{czeliście} | {czworoliście} | {debliście} | {decentraliście} |
+{dekretaliście} | {demiseksualiście} | {denialiście} | {detaliście} |
+{dokumentaliście} | {dominikaliście} | {dualiście} | {duopoliście} |
+{egzystencjaliście} | {ekosocjaliście} | {eksperymentaliście} |
+{ekstremaliście} | {eliście} | {emocjonaliście} | {epistoliście} |
+{esencjaliście} | {eurofederaliście} | {eurorealiście} | {evangeliście} |
+{ewangeliście} | {faliście} | {fataliście} | {federaliście} |
+{fenomenaliście} | {fikcjonaliście} | {filateliście} | {finaliście} |
+{findesiecliście} | {folksliście} | {fonoteliście} | {formaliście} |
+{fotorealiście} | {fundamentaliście} | {funkcjonaliście} | {futboliście} |
+{futsaliście} | {gaulliście} | {generaliście} | {gimnazjaliście} | {gliście} |
+{globaliście} | {goalballiście} | {gradualiście} | {hegliście} |
+{hejnaliście} | {heteroseksualiście} | {hiperrealiście} | {holiście} |
+{homiliście} | {homoseksualiście} | {hospitaliście} | {idealiście} |
+{idylliście} | {immoraliście} | {imperialiście} | {indywidualiście} |
+{informeliście} | {inkompatybiliście} | {instrumentaliście} | {integraliście} |
+{intelektualiście} | {internacjonaliście} | {interseksualiście} |
+{irracjonaliście} | {jeżoliście} | {jowialiście} | {justycjaliście} |
+{kabaliście} | {kaliście} | {kameraliście} | {kanceliście} | {kapitaliście} |
+{karliście} | {kauzaliście} | {kemaliście} | {klerykaliście} | {klinoliście} |
+{kolcoliście} | {koliście} | {kolonialiście} | {komunaliście} |
+{konceptualiście} | {kongregacjonaliście} | {koniunkturaliście} |
+{konstytucjonaliście} | {konwencjonaliście} | {kotliście} | {krauliście} |
+{kropliście} | {kryminaliście} | {kulturaliście} | {kurialiście} |
+{labeliście} | {liberaliście} | {licealiście} | {lojaliście} | {lokaliście} |
+{madrygaliście} | {makiaweliście} | {maksymaliście} | {mandoliście} |
+{manualiście} | {materialiście} | {medaliście} | {memoraliście} |
+{mendeliście} | {mentaliście} | {merkantyliście} | {metroseksualiście} |
+{mgliście} | {minimaliście} | {modaliście} | {mongoliście} | {monopoliście} |
+{moraliście} | {motocykliście} | {muliście} | {multiinstrumentaliście} |
+{multimedaliście} | {muraliście} | {mutualiście} | {młodohegliście} |
+{nacjonaliście} | {nadrealiście} | {naturaliście} | {neogaulliście} |
+{neohegliście} | {neoidealiście} | {neokapitaliście} | {neokolonialiście} |
+{neoliberaliście} | {neoliście} | {neomerkantyliście} | {neonacjonaliście} |
+{neonaturaliście} | {neorealiście} | {neowitaliście} | {neutraliście} |
+{niekuliście} | {niezwaliście} | {nihiliście} | {nobliście} |
+{noktambuliście} | {nominaliście} | {noweliście} | {oficjaliście} |
+{okazjonaliście} | {okcydentaliście} | {okuliście} | {oligopoliście} |
+{optymaliście} | {orientaliście} | {owuliście} | {paneliście} |
+{panseksualiście} | {paraleliście} | {paroliście} | {pasteliście} |
+{pastoraliście} | {paszkwiliście} | {pauliście} | {pedaliście} | {penaliście} |
+{perkusjonaliście} | {perliście} | {personaliście} | {pinballiście} |
+{playliście} | {pluraliście} | {pointyliście} | {populiście} |
+{postrealiście} | {posybiliście} | {preegzystencjaliście} | {probabiliście} |
+{procesualiście} | {profesjonaliście} | {protokoliście} | {prowidencjaliście} |
+{prowincjonaliście} | {pryncypialiście} | {pseudointelektualiście} |
+{puentyliście} | {punktualiście} | {pyliście} | {półfinaliście} |
+{półkoliście} | {półkuliście} | {płaskoliście} | {płodnoliście} |
+{quasiintelektualiście} | {rabuliście} | {racjonaliście} | {radykaliście} |
+{realiście} | {regaliście} | {regionaliście} | {restytucjonaliście} |
+{rojaliście} | {ruraliście} | {rytualiście} | {sapioseksualiście} |
+{scrabbliście} | {sensualiście} | {sentymentaliście} | {serwiliście} |
+{setliście} | {shortliście} | {singliście} | {skaliście} | {skandaliście} |
+{skrabliście} | {smoliście} | {socjaliście} | {socrealiście} |
+{softballiście} | {soliście} | {somnambuliście} | {specjaliście} |
+{spirytualiście} | {strukturaliście} | {strzeliście} | {styliście} |
+{suahiliście} | {superrealiście} | {supersurrealiście} | {surrealiście} |
+{sygnaliście} | {symboliście} | {syndykaliście} | {syngliście} | {szabliście} |
+{szkliście} | {teleewangeliście} | {teleliście} | {tonaliście} | {totaliście} |
+{trackliście} | {tradycjonaliście} | {transcendentaliście} |
+{transpersonaliście} | {transseksualiście} | {triangliście} | {trybaliście} |
+{trójliście} | {turntabliście} | {ukuleliście} | {ultranacjonaliście} |
+{ultrarojaliście} | {uniwersaliście} | {uzualiście} | {volksliście} |
+{waitliście} | {waterpoliście} | {werbaliście} | {werbliście} | {wioliście} |
+{wiolonczeliście} | {wirginaliście} | {wiryliście} | {wishliście} |
+{wizualiście} | {wodewiliście} | {wokabuliście} | {wokaliście} | {zawaliście} |
+{zgiętoliście} | {złotoliście} | {ćwierćfinaliście} | {świetliście} |
+{żurnaliście}
+] ;
