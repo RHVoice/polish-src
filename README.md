@@ -30,12 +30,14 @@ dictionary handles Greek spelling and diacritics before transliteration.
 ## Transcription tests
 
 Run `./checktrans` after rebuilding the rules or editing the dictionary.
-Both suites use one `input=expected` pair per line.
+All suites use one `input=expected` pair per line.
 
 - `checktrans-tests.ini` checks the phoneme sequence.
 - `checktrans-prosody.ini` also checks stress and word boundaries using
   `RHVoice-transcribe-sentences -s -b '#'`. Append `1` to a stressed vowel
   and separate words with ` # `, as in `Dzień dobry=dzi e1 ni # d o1 b r ih`.
+- `checktrans-gpos.ini` also checks the part of speech of function words, using
+  `RHVoice-transcribe-sentences -v -b '#'`, as in `to=t o1 (conj)`.
 
 To test a different data directory, set `RHVOICE_DATA_PATH` to the directory
 containing `languages` and `voices`.

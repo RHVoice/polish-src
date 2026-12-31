@@ -60,7 +60,6 @@ obok |
 przy | 
 koło | 
 dookoła | 
-w rodzaju | 
 dla | 
 do | 
 Za | 
@@ -279,11 +278,11 @@ twoja;
 
 define FunctionWord Conjunction | Preposition | Particle | Relative | Personal | Possessive;
 
-regex 
-Conjunction -> conj || _ ,, 
-Preposition -> prep || _ ,, 
-Particle -> part || _ ,, 
-Relative -> rel || _ ,, 
-Personal -> pers || _ ,, 
-Possessive -> pos || _ ,, 
-\FunctionWord -> content || _ ; 
+# Some words are on several lists. The first matching class wins, so the
+# result does not depend on the Foma version.
+define Tag [
+[Conjunction .x. conj] .P. [Particle .x. part] .P. [Preposition .x. prep] .P.
+[Relative .x. rel] .P. [Personal .x. pers] .P. [Possessive .x. pos] .P.
+[? .x. content] ] ;
+
+regex Tag* ;

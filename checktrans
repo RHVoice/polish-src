@@ -116,7 +116,8 @@ def main() -> int:
     script_dir = Path(__file__).resolve().parent
     phones = run_suite(script_dir / "checktrans-tests.ini")
     prosody = run_suite(script_dir / "checktrans-prosody.ini", "-s", "-b", "#")
-    return phones or prosody
+    gpos = run_suite(script_dir / "checktrans-gpos.ini", "-v", "-b", "#")
+    return phones or prosody or gpos
 
 
 if __name__ == "__main__":
