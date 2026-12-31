@@ -128,6 +128,11 @@ def writeFoma(fileName, content):
 	fi.close()
 
 
+# One context-free rewrite over the union of pairs compiles much faster
+# than hundreds of parallel rewrites with the same context.
+def rewritePairs(pairs):
+	return "[\n" + " |\n".join(pairs) + "\n] -> || _ ;\n"
+
 fi=open("chardesc.tsv")
 charsList=csv.reader(fi, delimiter="\t")
 next(charsList) #Skip header row.
@@ -156,9 +161,10 @@ for ch in charsList:
 	if not len(lseqStr):
 		errExit("Can not generate transcription for description  in line %d" %(lineNum))
 	chType=getGraphType(nativeStr, forcedType)
-	translitParts.append("[%"+lowcaseChar+"|%"+upcaseChar+"] -> {"+nativeStr+"} || _ ")
-	translitTokParts.append("[%"+lowcaseChar+"|%"+upcaseChar+"] -> "+escapeTokGraph(getTokGraph(nativeStr, chType))+" || _ ")
-	downcaseParts.append("%"+upcaseChar+" -> %"+lowcaseChar+" || _ ")
+	translitParts.append(f"[[%{lowcaseChar}|%{upcaseChar}]:{{{nativeStr}}}]")
+	tokGraph=escapeTokGraph(getTokGraph(nativeStr, chType))
+	translitTokParts.append(f"[[%{lowcaseChar}|%{upcaseChar}]:{tokGraph}]")
+	downcaseParts.append(f"[%{upcaseChar}:%{lowcaseChar}]")
 	spellParts.append("[[%"+lowcaseChar+"|%"+upcaseChar+"]:["+descStr+"]]")
 	lseqParts.append("%"+lowcaseChar+":["+lseqStr+"]")
 	graphs[lowcaseChar]=chType
@@ -167,11 +173,11 @@ fi.close()
 
 writeFoma("g2p", """#For g2p:
 define UnicodeToNativeTranslit \n"""\
-+",,\n".join(translitParts)+";\n")
++rewritePairs(translitParts))
 
 writeFoma("tok", """#For tok (single char to single letter):
 define UnicodeToNativeTranslitTok \n"""\
-+",,\n".join(translitTokParts)+";\n")
++rewritePairs(translitTokParts))
 
 writeFoma("spell", """#For spelling:
 define UnicodeSpell \n"""\
@@ -183,7 +189,7 @@ define UnicodeLseq \n"""\
 
 writeFoma("downcase", """#For downcase:
 define UnicodeDowncase \n"""\
-+",,\n".join(downcaseParts)+";\n")
++rewritePairs(downcaseParts))
 
 fi=open("../../../data/languages/"+lang+"/graph.txt", "w")
 for ch, chType in graphs.items():

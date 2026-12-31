@@ -1,23 +1,43 @@
 #!/bin/bash
 set -euo pipefail
 
-pushd "$(dirname "$0")" >/dev/null
-trap 'rm -f tmp.att tmp.log; popd >/dev/null || true' EXIT
-
-rm -f tmp.att
-rm -f tmp.log
-
-printf 'source %s.foma\nwrite att tmp.att\nquit\n' "$1" | foma >tmp.log 2>&1
-cat tmp.log
-
-if grep -q 'Aborting\.' tmp.log; then
-  echo "foma reported an error while compiling $1.foma" >&2
-  exit 1
+cd "$(dirname "$0")"
+if [[ $# != 1 && ! ( $# == 2 && $1 == g2p && $2 == --legacy ) ]]; then
+  echo "Usage: $0 NAME | $0 g2p --legacy" >&2
+  exit 2
 fi
 
-if [ ! -s tmp.att ]; then
-  echo "foma did not produce tmp.att for $1.foma" >&2
-  exit 1
+work=$(mktemp -d .foma-XXXXXXXX)
+trap 'rm -rf -- "$work"' EXIT
+parts=("$work/main.att")
+if [[ $1 == g2p && $# == 1 ]]; then
+  parts=("$work/input.att" "$work/main.att")
 fi
 
-../general/att2bin tmp.att "../../../data/languages/Polish/$1.fst"
+{
+  printf 'source %s.foma\n' "$1"
+  if [[ $1 == g2p ]]; then
+    # Foma puts the last regex on top. RHVoice needs the input network first.
+    echo 'turn stack'
+    if [[ ${2:-} == --legacy ]]; then
+      echo 'compose net'
+    else
+      printf 'write att %s\npop stack\n' "${parts[0]}"
+    fi
+  fi
+  printf 'write att %s/main.att\nquit\n' "$work"
+} | foma 2>&1 | tee "$work/log"
+
+if grep -Eq 'Aborting\.|Not enough networks|syntax error' "$work/log"; then
+  echo "Foma reported an error while compiling $1.foma" >&2
+  exit 1
+fi
+for part in "${parts[@]}"; do
+  if [[ ! -s $part ]]; then
+    echo "Foma did not produce $part for $1.foma" >&2
+    exit 1
+  fi
+done
+
+../general/att2bin "${parts[@]}" "$work/result.fst"
+mv "$work/result.fst" "../../../data/languages/Polish/$1.fst"
