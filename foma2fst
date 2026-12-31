@@ -11,7 +11,7 @@ work=$(mktemp -d .foma-XXXXXXXX)
 trap 'rm -rf -- "$work"' EXIT
 parts=("$work/main.att")
 if [[ $1 == g2p && $# == 1 ]]; then
-  parts=("$work/input.att" "$work/main.att")
+  parts=("$work/input.att" "$work/phones.att" "$work/main.att")
 fi
 
 {
@@ -22,7 +22,7 @@ fi
     if [[ ${2:-} == --legacy ]]; then
       echo 'compose net'
     else
-      printf 'write att %s\npop stack\n' "${parts[0]}"
+      printf 'write att %s\npop stack\n' "${parts[@]:0:2}"
     fi
   fi
   printf 'write att %s/main.att\nquit\n' "$work"

@@ -10,10 +10,30 @@ u:u1|
 ih:ih1
 ];
 
-define procStressG2p setStress @-> ||
-_ \UnstressedVowelPhonem+ UnstressedVowelPhonem+ .#.,
-_ \UnstressedVowelPhonem+ UnstressedVowelPhonem+ \UnstressedVowelPhonem+ .#.,
-.#. \UnstressedVowelPhonem+ _ \UnstressedVowelPhonem+ .#.;
+# The endings -by, -bym, -byś, -byśmy, -byście do not move the stress of the
+# word they are attached to: zrobiłby, zrobiliby like zrobił, zrobili.
+# "^" marks the end of that word; procStress2 removes it.
+define ConditionalStem [?* [w (a | o | ih) | l i]] | [?* p o v i n [ni i | n (a | o | ih)]] ;
+# słaby, przysłaby, żałoby, zagłoby, wygłoby, żłoby, taliby, koliby
+define NotConditional [(n i e) (p sh ih | z a | p u w) s w a | (p u w) zh a w o | z a g w o |
+v ih g w o | (p u w) zh w o | t a l i | k o l i | n e o l i | k a t o t a l i] ;
+# żebyśmy, gdybyście, chociażbyśmy, but hobbyście, lobbyście, rugbyście are nouns.
+# ażebyśmy and jakobyśmy keep the stress of ażeby and jakoby.
+define ConjunctionStem [?* \[b | g | r]] - [a zh e | y a k o] ;
+define HasVowel $UnstressedVowelPhonem ;
+define markEnding [..] -> "^" ||
+.#. [HasVowel & [ConditionalStem - NotConditional]] _ b ih (m | si) .#. ,
+.#. [HasVowel & ConjunctionStem] _ b ih si [m ih | ci e] .#. ,
+.#. [a zh e | y a k o] b ih _ si [m ih | ci e] .#. ;
+
+define NotVowel \[UnstressedVowelPhonem | "^"] ;
+define placeStress setStress @-> ||
+.#. \"^"* _ NotVowel+ UnstressedVowelPhonem+ NotVowel* .#. ,
+.#. NotVowel+ _ NotVowel+ .#. ,
+# Every vowel is a syllable here: zagoiłby, kleiłaby.
+_ NotVowel* UnstressedVowelPhonem NotVowel* "^" ,
+.#. NotVowel* _ NotVowel* "^" ;
+define procStressG2p markEnding .o. placeStress ;
 
 define procStressLseq setStress @-> ||
 _ \UnstressedVowelPhonem+ .#.,
@@ -28,4 +48,5 @@ i:i0|
 o:o0|
 u:u0|
 ih:ih0
-] @-> || _ ;
+] @-> || _
+.o. "^" -> 0 ;

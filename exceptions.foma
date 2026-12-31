@@ -14,7 +14,92 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 # These rules operate on Stage1 symbols, after Unicode transliteration.
+# Only CompoundSeam and EnglishW run before Stage1 and see letters.
 # Keep overlapping contexts explicit for Foma 0.10.
+
+# Mark the seam of compounds whose second part starts with w, z, rz, h or i. The
+# voiced consonant stays voiced after a voiceless one, as in ekswojskowy, and
+# letters across the seam do not form cz, sz, ch or a soft si.
+# UnflagExceptions removes the mark before stress assignment.
+define CompoundSeam [..] -> "+" ||
+# sześćwatowy, pięćwierszowy, ćwierćwiecze
+[{eść} | {ęć} | {ierć}] _ w ,
+# pięćsetzłotowy, kilkusetwatowy, trzechsetzłotowy, not Kammsetzer
+[ć | m | u | {ch}] {set} _ [w | {rz} | z \e] ,
+# tysiącwatowy, tysiączłotowy, tysiąchektarowy, not tysiączny, tysiączek
+{tysiąc} _ [w | {rz} | z [ł | m | g | w | a | ę] | h] ,
+# wszechwładny, wszechwiedzący, wszechrzecz, wszechzwiązkowy
+{wszech} _ [w | {rz} | z] ,
+# ekswojskowy, eksrzecznik, ekszapaśnik
+.#. ({nie}) {eks} _ [w | {rz} | z] ,
+# postwojenny, postwerbalny, postzaborowy, postrzymski, not postwarzać, postrzał
+.#. ({nie}) {post} _ [w [e | i | y | ę | ł | a [g | l | t] | a r \[z | ż] | o \r] | z | {rzyms}] ,
+# transwestyta, transwersalny, ciswestycyzm, transirański
+[{trans} | {cis}] _ w ,
+{trans} _ {ira} ,
+# herpeswirus, bundeswera, reichswera, Kraftwerk, sediswakancja
+[{herpes} | {bundes} | {reichs} | {kraft} | {sedis}] _ w ,
+# Szwarcwald, Greifswald, Oswald, Buchwald, Gottwald, szwarcwaldzki
+[c | {ch} | k | s | t] _ {wald} ,
+# Volkswagen, folkswagen, Luftwaffe
+[{volks} | {folks}] _ {wag} ,
+{luft} _ {waf} ,
+# sekswideoteka, sekszabawka, specwydział, darkweb
+.#. ({nie}) {seks} _ [w | {zab}] ,
+.#. ({nie}) [{spec} | {dark}] _ w ,
+# topwanta, topwancie, deswenlafaksyna
+.#. {top} _ {wan} ,
+.#. {des} _ {wenl} ;
+
+# Foreign words are read as they are spelled, so their w is v also after
+# a voiceless consonant, never f: Twitter, switch, software, Eastwood.
+define EnglishBeforeW [c | f | h | k | p | s | t] ;
+define EnglishW w -> v ||
+# Eastwood, Farnsworth, password, Macworld, Blackwell, tweet, highway, streetwear
+EnglishBeforeW _ [{ood} | {orth} | {ord} | {orld} | {ell} | {ee} | {ea} | {ay}] ,
+# bizneswoman, bizneswomen, shockwave, switch, smartwatch, taekwondo
+EnglishBeforeW _ [{oman} | {omen} | {ave} | {itch} | {atch} | {ond}] ,
+# catwalk, sleepwalker, planeswalker, nordicwalking
+[p | t] _ {alk} ,
+EnglishBeforeW _ [{alker} | {alkin}] ,
+# Cartwright, ghostwriter, songwriting
+EnglishBeforeW _ r i [{ght} | {te} | {ti}] ,
+# Letters which do not meet w in Polish words: Ashwin, Braithwaite, southwest,
+# nightwing. Before h, as in worthwhile, w is f like in whisky.
+[{sh} | {th} | {ght}] _ \h ,
+[{back} | {beck} | {black} | {buck} | {rock} | {slack}] _ \h ,
+# rottweiler, rotwajler
+{rott} _ {eil} ,
+{rot} _ {ajl} ,
+# software, but not other words with ftw
+{soft} _ ,
+# network, patchwork, clockwork, artwork, streetworker, sexworker
+[{net} | {eet} | {atch} | {ck} | {art} | {sex}] _ {ork} ,
+# Atwater, sweetwater, drinkwater, not kwatera
+[p | s | t | {ink}] _ {ater} ,
+# awkward, outward, westward, not stwardnieć
+.#. [{awk} | {out} | {up} | {west} | {east}] _ {ard} ,
+.#. {ans} _ {er} ,
+# sportswashing
+[s | t] _ {ashing} ,
+# Pickwick, Gatwick, Brunswick, Eastwick, not Kotwicki
+[{pick} | {gat} | {bruns} | {chis} | {ches} | {kes} | {pres} | {bes} | {east} | {west} | {lamp}] _ {ick} ,
+[{east} | {west} | {nort}] _ {est} ,
+# twist, twitch, Twingo, Twix, retwitować, not twierdzić or misspelled twirdzić,
+# twioja
+.#. ({nie}) ({re} | {za} | {od} | {po}) t _ i \[a | ą | e | ę | j | o | ó | r | u] ,
+.#. t _ {irl} ,
+t _ {itt} ,
+# twerk, twenty, twelve, Twain, two
+.#. ({nie}) ({za}) t _ [{erk} | {ent} | {elv} | {elf} | {ain}] ,
+.#. t _ o .#. ,
+# swift, Swiss, swing, Swindon, swipe, swimmer, swoosh, swap, swag, swan, SWOT
+s _ {ing} ,
+.#. ({nie}) s _ [{ift} | {ifci} | {iss} | {ind} | {into} | {ip} | {irl} | {ill} | {ish} | {im} [.#. | m | s | w] | {oo} [n | p | s] | {ept} | {ap} | {ag} | {ain} | {ens}] ,
+.#. s _ {an} [.#. | \t] ,
+.#. s _ [{ot} | {ocie} .#.] ,
+# Ellsworcie, Ellsworsie
+s _ {or} [c | s] {ie} ;
 
 # Keep dz in one piece where the rules below and in FlagExceptions would split it.
 define KeepDz dz -> dz3 ||
@@ -31,7 +116,7 @@ _ ih [n dz|ni] ,
 # Split dz in śródz-, przedz- (not przedział, przedzierać) and przedzim-
 # before the normal zi rules.
 define SplitPrefixDz dz -> d z ||
-.#. (n i e) si r u _ ,
+si r u _ ,
 .#. (n i e) p r z e _ \[i|e] ,
 .#. (n i e) p r z e _ i m ;
 
@@ -92,7 +177,6 @@ define NotAfterQua [.#. | \a | [.#. | \u] a | [.#. | \q] u a] ;
 
 # Word-final contexts for a hard s before i. Use Stage1 symbols here,
 # including zh for rz after the multigraph rules.
-define MaksimEnding m [{um} | a | u v | {om} | {ami} | {ah}] ;
 define SitarEnding t a [r (a | ih | u v | u | {em} | {om} | {ovi} | {ami} | {ah}) | zh e | zh ih s t ?*] ;
 define SidneyEnding d n e ih (a | {em} | {ami} | {ah} | u | {ovi}) ;
 
@@ -116,10 +200,17 @@ p o _ v r,
 p o _ e ,,
 # d zi, not dzi:
 [dz i] @-> dzi2 ||
-# odziomek
+# odziomek, podziomek, nadziomek
 .#. o _ o ,
+.#. (n i e) [p o | n a] _ o m (e) k ,
+# odziarnić, nadziarno, podziarno, podziaren, not lodziarnia
+.#. (n i e) [o | p o | n a] _ a r [n | ni | e n] ,
+# odziemek, odziemny, odziębić
+.#. (n i e) o _ [e m [e k | k | n] | en b] ,
 # podziemię, nadziemny, niepodziemny:
 .#. (n i e) [p o] | [n a] _ e m,
+# półpodziemny
+p u w p o _ e m ,
 # podzięb:
 .#. (n i e) p o _ en b ,,
 # d zi i not dzi
@@ -128,11 +219,20 @@ p o _ e ,,
 .#. o _ p ,,
 # si not converted to "si":
 {si} @-> si2 ||
-# maksimum, maksima, sitar, sirtaki, silos, Sidney
-.#. {mak} _ MaksimEnding .#. ,
+# maksimum, maksima, maksimalnie, Maksim, Maksimowicz
+m a k _ m ,
+# sitar, sirtaki, silos, Sidney
 .#. _ [SitarEnding | {rtaki} | SidneyEnding] .#. ,
 # silos, silosowy, silosować
 .#. (n i e) _ {los} ,
+# taksi, radiotaksi, maksi, minimaksi, seksi, pleksi, pleksiguma, ksi,
+# not taksiarz, klimaksie, kompleksi and the plurals aseksi, biseksi
+[{tak} | {mak}] _ .#. ,
+.#. (n i e | s u p e r | m e g a | u l t r a | h i p e r) s e k _ .#. ,
+.#. p l e k _ [.#. | g] ,
+.#. k _ .#. ,
+# Helsinki, Helsinek, helsinka, helsiński, helsińczyk
+.#. (n i e) (p o) h e l _ [n [k | e k | c] | ni [s | ch]] ,
 # sigm, sign, siglum, pleksiglas:
 NotAfterQua _ g [l|m|n],
 # silikon, silicon, not silnik:
@@ -141,8 +241,8 @@ NotAfterQua _ l i [c|k],
 NotAfterQua _ n [ g |{olo} | [ u s ]],
 # aksis aksisie not basista, not nosiska
 NotAfterQua _ s [.#.|\[t|k]],
-# eliksir
-k _ r,
+# eliksir, eliksirze
+k _ [r | zh] ,
 # epsilon, ypsilon
 p _ l ,
 # Hard s in impossible and Rossija, soft in -ssie- and -ssij- (y = j).
@@ -185,6 +285,7 @@ dzi3:[d zi i] |
 dzh2:[d zh] |
 dz3:dz |
 si2: [s i] |
+"+":0 |
 v2 : v |
 ih2: ih |
 zi2:[z i] |

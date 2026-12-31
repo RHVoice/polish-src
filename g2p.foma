@@ -89,10 +89,14 @@ define Stage2
 # Leave z before i to the longer zi rules.
 z @-> s || SofteningConsonantPhonem _ \i ,
  _ [SofteningConsonantPhonem|ci],
+# bezwstydny, rozwścieczony, nazw: w is f there
+ _ v [SofteningConsonantPhonem|ci|.#.],
  \.#. _ .#. ,,
 Softening @-> || SofteningConsonantPhonem _ ,
  _ [SofteningConsonantPhonem|ci],
  \.#. _ .#. ,,
+# przeciwwskazanie, przeciwwstrząsowy
+v @-> f || _ v [SofteningConsonantPhonem|ci] ,,
 # ćwierć, ćwiczyć. Only w: z stays voiced in pięćzłotowy.
 v @-> f || ci _ ,,
  #Before vowel:
@@ -138,11 +142,13 @@ x @-> k s || _ ;
 source stress.foma
 source unicode_g2p.foma
 
-# Keep the Unicode alphabet out of the phonetic network. foma2fst stores
-# these two networks in execution order in one RHVoice FST.
+# Keep the Unicode alphabet and the stress rules out of the phonetic network.
+# foma2fst stores these three networks in execution order in one RHVoice FST.
 regex [GreekElision .P. UnicodeToNativeTranslit];
 
-regex Stage1 .o.
+regex CompoundSeam .o.
+EnglishW .o.
+Stage1 .o.
 KeepDz .o.
 SplitPrefixDz .o.
 processMultigraphs1 .o.
@@ -150,6 +156,7 @@ processMultigraphs2 .o.
 processMultigraphs3 .o.
 FlagExceptions .o.
 Stage2 .o.
-UnflagExceptions .o.
-procStressG2p .o.
+UnflagExceptions;
+
+regex procStressG2p .o.
 procStress2;
