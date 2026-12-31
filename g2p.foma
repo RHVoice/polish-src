@@ -80,7 +80,7 @@ define ConsonantPhonem [b|c|ch|ci|d|dz|dzi|dzh|f|g|h|y|k|l|w|m|n|ni|p|r|s|sh|si|
 
 source exceptions.foma
 
-define SofteningConsonantPhonem [c|ch|f|h|k|p|s|sh|si|t] ;
+define SofteningConsonantPhonem [c|ch|ci|f|h|k|p|s|sh|si|t] ;
 define Softening [
 v:f|
 zh:sh] ;
@@ -115,9 +115,9 @@ Softening @-> || SofteningConsonantPhonem _ ,
 i @-> y || [.#.|\[c|n|s|z|dz|l]] _ VowelPhonem,
 [.#.|\k] l _ VowelPhonem,
 k l _ [VowelPhonem - e] ,,
-#e.g.: zaczął=zaczoł, zaczęła=zaczeła:
+#e.g.: zaczął=zaczoł, zaczęła=zaczeła, zaczęli=zaczeli:
 [on : o |
-en: e] @-> || _ w ,,
+en: e] @-> || _ w|l ,,
 #klient:
 k l i e @-> k l i y e || _ ,,
 #statua:

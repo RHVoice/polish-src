@@ -17,10 +17,12 @@
 # Keep overlapping contexts explicit for Foma 0.10.
 
 # Keep the prefix and stem in the same word for stress assignment.
-# Split dz in śródz- and przedzawał- before the normal zi rules.
+# Split dz in śródz-, przedz- (not przedział, przedzierać) and przedzim-
+# before the normal zi rules.
 define SplitPrefixDz dz -> d z ||
-.#. si r u _ ,
-.#. p r z e _ a v a w ;
+.#. (n i e) si r u _ ,
+.#. (n i e) p r z e _ \[i|e] ,
+.#. (n i e) p r z e _ i m ;
 
 # Mark rz and dż that should be pronounced as two consonants.
 define processMultigraphs1 {rz} @-> rz ||
@@ -38,9 +40,11 @@ e _ a t z ,
 {supe}| {hipe} | [c ih b e] _ ,,
 # d ż, nie dż:
 [d ż] @-> dzh2 ||
-# nadżerka, nadżuchwowy, skądże
-.#. {na} _ ,
-.#. s k on _ e .#. ,
+# nadżerka, nadżuchwowy, skądże, dokądże, przedżniwny, przedżołądek, śródżylny
+.#. (n i e) {na} _ ,
+on _ e .#. ,
+.#. (n i e) p r z e _ n|o ,
+.#. (n i e) si r u _ ,
 # budże*
 {bu} _ e,
 # nadżarcie, nadżerka, podżartować:
@@ -59,8 +63,8 @@ define processMultigraphs2 {rz} -> zh ||  _ ,,
 # Exceptions to the split rz rule.
 rz -> zh ||
 MarzaPrefix {ma} _ a ,
-# marzanna, marzanowata
-{ma} _ [{ann}|{ano}] ,,
+# marzanna, marzanowata, not zamarzano
+{ma} _ [{ann}|{anov}] ,,
 # dż to dzh:
 [d ż] -> dzh || _ ,,
 dzh2 -> dzh ||
@@ -78,8 +82,7 @@ define NotAfterQua [.#. | \a | [.#. | \u] a | [.#. | \q] u a] ;
 # Word-final contexts for a hard s before i. Use Stage1 symbols here,
 # including zh for rz after the multigraph rules.
 define MaksimEnding m [{um} | a | u v | {om} | {ami} | {ah}] ;
-define SitarEnding t a [r (a | ih | u v) | zh e] ;
-define SilosEnding {los} (u | {ie} | {ovi} | {ah} | {ami} | {em} | ih | u v) ;
+define SitarEnding t a [r (a | ih | u v | u | {em} | {om} | {ovi} | {ami} | {ah}) | zh e | zh ih s t ?*] ;
 define SidneyEnding d n e ih (a | {em} | {ami} | {ah} | u | {ovi}) ;
 
 # Protect exceptions through Stage2, starting with anty- before a vowel.
@@ -90,8 +93,8 @@ define FlagExceptions ih @-> ih2 || {ant} _ VowelPhonem,,
 .#. (n i e) o _ \i ,
 # nadzorca, nadzwyczaj, not [nadzie nadze nadzy ]
 {na} _ \[e|i|ih],
-# podzadanie, podzadania, podzadań
-p o _ a d a [n|ni],
+# podzadanie, podzbiór, podzlecić, podzapytanie, not podział
+.#. (n i e) p o _ \i ,
 # podzakres, podzamcze, podzamkowy:
 p o _ a [k|m],
 # podzwrotnikowy
@@ -114,7 +117,9 @@ p o _ e ,,
 {si} @-> si2 ||
 # maksimum, maksima, sitar, sirtaki, silos, Sidney
 .#. {mak} _ MaksimEnding .#. ,
-.#. _ [SitarEnding | {rtaki} | SilosEnding | SidneyEnding] .#. ,
+.#. _ [SitarEnding | {rtaki} | SidneyEnding] .#. ,
+# silos, silosowy, silosować
+.#. (n i e) _ {los} ,
 # sigm, sign, siglum, pleksiglas:
 NotAfterQua _ g [l|m|n],
 # silikon, silicon, not silnik:
